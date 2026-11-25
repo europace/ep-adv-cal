@@ -6,7 +6,7 @@
 /* Christmas styling */
 body{background:#290b10}
 /* Background image: https://pixabay.com/illustrations/ai-generated-ice-skating-skating-9273667/ */
-.sky{background:linear-gradient(180deg,rgba(255,205,125,.06),rgba(20,50,75,.04)),url("../assets/images/sky.png") center center/cover no-repeat}
+.sky{background:linear-gradient(180deg,rgba(255,205,125,.06),rgba(20,50,75,.04)),url("../assets/images/sky.jpg") center center/cover no-repeat}
 main{max-width:1100px}
 header{color:#ffedda}
 .brand{display:flex;align-items:center;gap:12px;letter-spacing:.14em;color:#fff1d9}

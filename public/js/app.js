@@ -23,7 +23,7 @@ function showWaiting(n){
 function openDay(n){const t=copy[language];dialog.classList.toggle('hunt-dialog',days[n]?.type==='hunt');const d=translatedDay(n)||{...placeholder,title:t.placeholder,text:t.placeholderText};document.querySelector('#modal-day').textContent=t.modalDay(n);content.replaceChildren();const icon=document.createElement('div');icon.className='modal-icon';icon.textContent=d.icon;const title=document.createElement('h2');title.id='modal-title';title.textContent=d.title;const text=document.createElement('p');text.textContent=d.text||'';content.append(icon,title,text);if(d.gif){const image=document.createElement('img');image.className='welcome-gif';image.src=d.gif;image.alt=t.gifAlt;content.append(image)}
 // Positions are percentages of the image; adjust these to move the hidden logos.
 if(d.type==='hunt'){
- const sceneImage='assets/images/hunt-scene.png';
+ const sceneImage='assets/images/hunt-scene.jpg';
  const logoImage='assets/images/hunt-logo.svg';
  const positions=[[17,26,15],[52,30,19],[87,37,13],[28,47,21],[66,53,16],[15,64,18],[56,71,14],[79,87,22],[56,92,12],[46.5,70.7,13,-90]];
  let found=0;const status=document.createElement('p');status.className='hunt-status';status.setAttribute('role','status');
