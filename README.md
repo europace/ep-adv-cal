@@ -1,1 +1,30 @@
-# ep-adv-cal
+# Advent calendar
+
+A small static advent calendar, published to GitHub Pages inside the europace enterprise (Internal visibility).
+
+## Run locally
+
+    npm run serve
+
+Then open http://localhost:8000. The page uses ES modules, so it must be served. Opening `index.html` from disk won't work.
+
+## Change the content
+
+- Days: `public/js/days.js`. Add each day to `days` in English and to `germanDays` in German, using the same number.
+- Interface text: `public/js/strings.js`.
+- Images: `public/assets/images/`. Reference them as `assets/images/...` in JS and as `../assets/images/...` in CSS.
+
+## Test
+
+    npm test
+
+Checks that every day has a German translation, that every referenced asset exists, and that no image is inlined.
+
+## Layout
+
+- `public/`: the site. Only this folder is deployed.
+- `design/`: source logo, not deployed.
+- `tests/`: content and asset checks.
+- `.github/workflows/pages.yml`: tests on every pull request. Deploys to Pages on push to `main`.
+
+Background image: [Pixabay](https://pixabay.com/illustrations/ai-generated-ice-skating-skating-9273667/).
