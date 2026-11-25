@@ -29,13 +29,11 @@ jobs:
       - name: Run tests
         run: npm test
 
-  deploy:
+  # Upload in its own job so a deploy re-run reuses this single artifact.
+  build:
     needs: test
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -43,6 +41,14 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
