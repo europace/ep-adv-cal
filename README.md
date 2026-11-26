@@ -28,3 +28,4 @@ Checks that every day has a German translation, that every referenced asset exis
 - `.github/workflows/pages.yml`: tests on every pull request. Deploys to Pages on push to `main`.
 
 Background image: [Pixabay](https://pixabay.com/illustrations/ai-generated-ice-skating-skating-9273667/).
+Door sound: [qubodup, Door Open, Door Close Set](https://lpc.opengameart.org/content/door-open-door-close-set) (CC0).
