@@ -231,20 +231,19 @@ export function renderMovies(container, language) {
     wrong:'Leider kein Treffer. Versuch es mit einem anderen Titel!',
     again:'Den Film hast du schon gefunden!', hit:'Richtig! Ein weiterer Film für deine Liste. ✨',
     outside:(title, rank) => `Guter Tipp! „${title}“ liegt auf Platz ${rank} – knapp außerhalb der Top 10. ✨`,
-    done:'Alle zehn gefunden – filmreif! ✨', reveal:'Ergebnisse anzeigen', reset:'Noch einmal spielen', source:'Ranking: weltweite Kinoeinnahmen'
+    done:'Alle zehn gefunden – filmreif! ✨', reveal:'Ergebnisse anzeigen', reset:'Noch einmal spielen'
   } : {
     progress:n => `${n} of 10 found`, label:'Your movie guess', placeholder:'Type a movie title…', submit:'Guess',
     empty:'A movie is waiting here', initial:'',
     wrong:'Not quite a match. Try another title!',
     again:'You’ve already found that one!', hit:'That’s right! Another movie for your list. ✨',
     outside:(title, rank) => `Great guess! “${title}” is number ${rank}, just outside the top 10. ✨`,
-    done:'You found all ten – that’s a wrap! ✨', reveal:'Show results', reset:'Play again', source:'Ranking: worldwide box office'
+    done:'You found all ten – that’s a wrap! ✨', reveal:'Show results', reset:'Play again'
   };
   const game = document.createElement('section'); game.className = 'movies-game';
   const header = document.createElement('div'); header.className = 'movies-header';
   const progress = document.createElement('strong');
-  const source = document.createElement('span'); source.textContent = text.source;
-  header.append(progress, source);
+  header.append(progress);
   const track = document.createElement('div'); track.className = 'movies-progress'; track.setAttribute('aria-hidden', 'true');
   const fill = document.createElement('span'); track.append(fill);
   const board = document.createElement('ol'); board.className = 'movies-board';
