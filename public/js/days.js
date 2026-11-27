@@ -14,6 +14,7 @@ export const days = {
     {question:'Are we living in a simulation?', choices:['Yes','No'], votes:11897429, percentages:[49,51], verdict:'We are not living in a simulation.'},
     {question:'How do you pronounce GIF?', choices:['Gif','Jif'], votes:15808705, percentages:[85,15], verdict:'It’s pronounced gif.'}
   ]},
+  8: {type:'tictactoe', icon:'⭕', title:'Tic-tac-toe, with a twist', text:'Challenge the elf or Santa to a game of tic-tac-toe!'},
   6: {type:'stockings', icon:'🧦', title:'A surprise from St. Nicholas', text:'Five stockings hang by the fire. Which one will you choose?'},
   7: {type:'story', icon:'🍪', title:'Vanilla crescent cookies', text:'Grandma Maria’s Vanillekipferln taste like a little piece of Christmas past: a warm kitchen, the scent of vanilla in the air and a plate of freshly baked cookies waiting to be shared. Put the kettle on, take a bite and let the cosiness find its way into your heart.', image:'assets/images/day-07-en.png', imageAlt:'Vanillekipferln: 300 g flour, 125 g powdered sugar, 1 tsp vanilla sugar, 3 egg yolks, 125 g finely ground almonds, 250 g butter or margarine, and 2 packets vanilla sugar. Quickly mix into a smooth dough and refrigerate for about 1 hour. Shape small crescents and place on a baking sheet lined with parchment paper. Bake for 10–12 minutes at 175–190 °C (350–375 °F); the image also lists 160–180 °C (325–350 °F). Coat in vanilla sugar.'},
   3: {type:'hunt', icon:'🔍', title:'Where is our logo?', text:'Our logo is hiding in this winter village. Find all ten and click each one to circle it. Scroll to explore the whole scene.'}
@@ -34,6 +35,7 @@ export const germanDays = {
     {question:'Leben wir in einer Simulation?', choices:['Ja','Nein'], verdict:'Wir leben nicht in einer Simulation.'},
     {question:'Wie sprichst du GIF aus?', choices:['Gif','Jif'], verdict:'Man spricht es „Gif“ aus.'}
   ]},
+  8: {title:'Tic-Tac-Toe mit einem Twist', text:'Fordere den Wichtel oder den Weihnachtsmann zu einer Runde Tic-Tac-Toe heraus!'},
   6: {title:'Eine Überraschung vom Nikolaus', text:'Fünf Strümpfe hängen am Kamin. Welchen wählst du?'},
   7: {title:'Vanillekipferln', text:'Oma Marias Vanillekipferln schmecken wie ein kleines Stück Weihnachten von früher: eine warme Küche, Vanilleduft in der Luft und ein Teller frisch gebackener Plätzchen, der darauf wartet, geteilt zu werden. Mach dir eine Tasse Tee, nimm dir ein Kipferl und lass es dir warm ums Herz werden.', image:'assets/images/day-07-de.png', imageAlt:'Vanillekipferln: 300 g Mehl, 125 g feinster Zucker, 1 Päckchen Vanillezucker, 3 Eigelb, 125 g fein geriebene Mandeln, 250 g Butter oder Margarine und 2 Päckchen Vanillezucker. Zutaten schnell zu einem glatten Teig verkneten und eine Stunde im Kühlschrank ruhen lassen. Kleine Hörnchen formen und auf ein gefettetes Backblech setzen. 10–12 Minuten backen: Elektroherd 175–190 °C, Heißluftherd 160–180 °C. Die Kipferln heiß in Vanillezucker wälzen.'},
   3: {title:'Wo ist unser Logo?',text:'Unser Logo hat sich im Winterdorf versteckt. Finde alle zehn und klicke sie an, um sie einzukreisen. Scrolle, um das ganze Bild zu erkunden.'}

@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { days, germanDays } from '../public/js/days.js';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public');
-const files = ['index.html', 'css/styles.css', 'js/app.js', 'js/days.js', 'js/strings.js'];
+const files = ['index.html', 'css/styles.css', 'js/app.js', 'js/days.js', 'js/strings.js', 'js/tictactoe.js'];
 
 test('every day has a German translation and no extra ones', () => {
   assert.deepEqual(Object.keys(germanDays).sort(), Object.keys(days).sort());
