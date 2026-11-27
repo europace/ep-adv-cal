@@ -51,7 +51,9 @@ test('door two has eleven translated debates with two choices and the dog image'
 
 
 test('published debate results have two percentages that add up to 100', () => {
+  for (const round of germanDays[2].rounds) assert.ok(round.verdict);
   for (const round of days[2].rounds) {
+    assert.ok(round.verdict);
     assert.ok(round.percentages, `Missing results for ${round.question}`);
     assert.equal(round.percentages.length, round.choices.length);
     assert.equal(round.percentages.reduce((sum, value) => sum + value, 0), 100);
