@@ -218,6 +218,11 @@ export function resultsMessage(count, language) {
   return messages[index];
 }
 
+export function revealMessage(count, language) {
+  const score = language === 'de' ? `${count} von 10 richtig.` : `${count} out of 10 correct.`;
+  return `${score} ${resultsMessage(count, language)}`;
+}
+
 export function renderMovies(container, language) {
   const de = language === 'de';
   const text = de ? {
@@ -277,7 +282,7 @@ export function renderMovies(container, language) {
   });
   reveal.addEventListener('click', () => {
     rows.forEach(({row, name}, index) => { row.classList.add('is-found'); name.textContent = movies[index][language]; });
-    status.textContent = resultsMessage(found.size, language); reveal.hidden = true; input.disabled = true; submit.disabled = true;
+    status.textContent = revealMessage(found.size, language); reveal.hidden = true; input.disabled = true; submit.disabled = true;
   });
   reset.addEventListener('click', () => { found.clear(); draw(); status.textContent = text.initial; reveal.hidden = false; input.disabled = false; submit.disabled = false; input.value = ''; input.focus(); });
   status.textContent = text.initial; draw();

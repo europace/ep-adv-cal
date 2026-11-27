@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { matchMovie, movies, resultsMessage } from '../public/js/movies.js';
+import { matchMovie, movies, resultsMessage, revealMessage } from '../public/js/movies.js';
 
 test('results feedback changes with the score in both languages', () => {
   for (const language of ['de', 'en']) {
@@ -12,6 +12,11 @@ test('results feedback changes with the score in both languages', () => {
     assert.equal(messages[7], messages[8]);
     assert.equal(new Set(messages).size, 7);
   }
+});
+
+test('reveal feedback includes the actual score in both languages', () => {
+  assert.ok(revealMessage(2, 'de').startsWith('2 von 10 richtig.'));
+  assert.ok(revealMessage(9, 'en').startsWith('9 out of 10 correct.'));
 });
 
 test('recognizes bilingual titles, aliases, reordered words and small typos', () => {
