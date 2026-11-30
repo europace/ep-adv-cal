@@ -3,6 +3,7 @@ import { copy } from './strings.js';
 import { renderStockings } from './stockings.js';
 import { renderTicTacToe } from './tictactoe.js';
 import { renderMovies } from './movies.js';
+import { renderOddOneOut } from './odd-one-out.js';
 
 let language='de';
 function translatedDay(n){const original=days[n];if(!original)return null;if(language==='en')return original;const translated=germanDays[n];if(!translated)return original;const result={...original,...translated};for(const key of ['entries','rounds'])if(translated[key])result[key]=translated[key].map((item,i)=>({...original[key][i],...item}));return result;}
@@ -43,6 +44,7 @@ if(d.image){const image=document.createElement('img');image.className='welcome-g
 if(d.type==='stockings')renderStockings(content,language);
 if(d.type==='tictactoe')renderTicTacToe(content,language);
 if(d.type==='movies')renderMovies(content,language);
+if(d.type==='odd-one-out')renderOddOneOut(content,language);
 if(d.type==='gallery'){let index=0;const area=document.createElement('div');area.setAttribute('aria-live','polite');content.append(area);function renderPet(){area.replaceChildren();const e=d.entries[index];const card=document.createElement('div');card.className='card pet-card';const image=document.createElement('div');image.className='card-image';if(e.image){const img=document.createElement('img');img.src=e.image;img.alt=e.alt||e.name;image.append(img)}else image.textContent=e.icon||'✦';const name=document.createElement('strong');name.textContent=e.name;const caption=document.createElement('p');caption.textContent=e.text;card.append(image,name,caption);const nav=document.createElement('div');nav.className='pet-nav';const previous=document.createElement('button');previous.type='button';previous.textContent=t.previous;previous.disabled=index===0;previous.onclick=()=>{index--;renderPet()};const count=document.createElement('span');count.className='pet-count';count.textContent=`${index+1} / ${d.entries.length}`;const next=document.createElement('button');next.type='button';next.textContent=t.next;next.disabled=index===d.entries.length-1;next.onclick=()=>{index++;renderPet()};nav.append(previous,count,next);area.append(card,nav)}if(d.entries.length)renderPet()}
 if(d.type==='poll'){
  let index=0;const area=document.createElement('div');area.className='poll';content.append(area);
