@@ -10,7 +10,7 @@ body{background:#290b10}
 main{max-width:1100px}
 header{color:#ffedda}
 .brand{display:flex;align-items:center;gap:12px;letter-spacing:.14em;color:#fff1d9}
-.brand-logo{display:grid;place-items:center;width:58px;height:64px;border-radius:12px;background:#b2f2ee;box-shadow:0 5px 22px #19000577}
+.brand-logo{display:grid;place-items:center;width:58px;height:64px;padding:0;border:0;border-radius:12px;background:#b2f2ee;box-shadow:0 5px 22px #19000577}
 .brand-logo svg{width:48px;height:58px}
 .preview{border-color:#e3c99c88;background:#391b20cc;color:#fff4df}
 .preview:hover{background:#663038}

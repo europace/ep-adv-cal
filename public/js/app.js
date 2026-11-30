@@ -12,8 +12,8 @@ const dialog=document.querySelector('#modal'), content=document.querySelector('#
 function berlinDate(){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());return Object.fromEntries(parts.map(p=>[p.type,p.value]));}
 const decorations=['⭐','🔔','🎁','❄️','🧦','🎄','🍪','🦌','🎀','⛄','🍬','🧸','🌟','🛷','🧣','🧤','🕊️','🍊','🧁','🥨','🍫','🎺','🪵','🎅'];
 // Change each value to open or close the corresponding door.
-const doorStates=[true,true,true,true,true,true,true,true,true,true,true,true,
-                  false,false,false,false,false,false,false,false,false,false,false,false];
+const doorStates=[true,...Array(23).fill(false)];
+let logoClicks=0;
 const revealedDoors=new Set();
 let openingDoor=false;
 const doorSound=new Audio();
@@ -78,6 +78,7 @@ if(d.type==='recipes'){d.entries.forEach(recipe=>{const card=document.createElem
 if(!days[n]){const note=document.createElement('p');note.className='note';note.textContent=t.example;content.append(note)}dialog.showModal()}
 function renderLanguage(){const t=copy[language];document.documentElement.lang=language;document.title=language==='de'?'Der kleine Winterkalender':'The Little Winter Calendar';document.querySelector('.intro h1').textContent=language==='de'?'Adventskalender':'Advent calendar';grid.setAttribute('aria-label',t.calendarLabel);document.querySelector('.close').setAttribute('aria-label',t.close);const button=document.querySelector('#language');button.textContent=language==='de'?'Deutsch · DE':'English · EN';button.setAttribute('aria-label',t.switchLabel);renderDoors()}
 document.querySelector('#language').onclick=()=>{language=language==='de'?'en':'de';renderLanguage()};
+document.querySelector('.brand-logo').onclick=()=>{if(++logoClicks===4){doorStates.fill(true);renderDoors()}};
 document.querySelector('.close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>content.replaceChildren());
 const snow=document.querySelector('#snow');for(let i=0;i<24;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%3?'·':'✻';f.style.left=`${(i*37)%100}%`;f.style.animationDuration=`${10+i%8}s`;f.style.animationDelay=`-${i%13}s`;f.style.fontSize=`${10+i%9}px`;snow.append(f)}renderLanguage();setTimeout(()=>{
  grid.hidden=false;
