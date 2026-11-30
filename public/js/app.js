@@ -46,6 +46,7 @@ if(d.type==='fortune')renderFortune(content,language);
 if(d.type==='stockings')renderStockings(content,language);
 if(d.type==='tictactoe')renderTicTacToe(content,language);
 if(d.type==='movies')renderMovies(content,language);
+if(d.type==='songs'){const songLanguage=language;import('./songs.js?v=9').then(({renderSongs})=>{if(dialog.open&&title.isConnected)renderSongs(content,songLanguage)}).catch(()=>{if(dialog.open&&title.isConnected){const error=document.createElement('p');error.textContent=songLanguage==='de'?'Das Spiel konnte nicht geladen werden. Bitte versuche es erneut.':'The game could not be loaded. Please try again.';content.append(error)}})}
 if(d.type==='odd-one-out')renderOddOneOut(content,language);
 if(d.type==='record'){
  const player=document.createElement('div');player.className='record-player';player.setAttribute('role','img');player.setAttribute('aria-label',language==='de'?'Plattenspieler mit einer Weihnachtslandschaft auf der Schallplatte':'Record player with a Christmas landscape on the record');
