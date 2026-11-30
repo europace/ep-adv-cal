@@ -1,5 +1,6 @@
 // Edit this list to add your own days. Images can be relative paths, e.g. images/pet.jpg.
 export const days = {
+  14: {type:'story', icon:'🦭', title:'A little seal of warmth', text:'On Helgoland’s Düne, fluffy grey seal pups snuggle close to their mothers as winter rolls in. They’re born with soft white fur that keeps them warm like a little winter coat. Later, they shed it to reveal their grey coat! From December 14 to 18, NDR will share their world in a round-the-clock livestream. A little piece of North Sea magic, just for you.', image:'assets/images/day-14-seals.png', imageAlt:'A grey seal and her fluffy pup resting together on a beach.', secondImage:'assets/images/day-14-seals-2.png', secondImageAlt:'A seal pup nestles against an adult seal on snow.', link:'https://www.ndr.de/fernsehen/kegelrobben-auf-helgoland-fuenf-tage-im-livestream-beobachten,robben-160.html', linkText:'Find out more on NDR ↗'},
   4: {type:'movies', icon:'🎬', title:'The Christmas movie top 10', text:'Can you name the ten biggest Christmas movies at the worldwide box office? Guess in English or German.'},
   1: {type:'story', icon:'✨', title:'Welcome to our winter calendar', text:'A little corner of joy for our people. Each day, open a door for a small surprise—made even sweeter by the stories and faces we share.', gif: 'assets/images/day-01.gif'},
   2: {type:'poll', icon:'🤔', title:'The Great Debate', rounds:[
@@ -22,6 +23,7 @@ export const days = {
 };
 // Keep the English days above and add their German translations here.
 export const germanDays = {
+  14: {title:'Ein bisschen Robbenwärme', text:'Auf der Helgoländer Düne kuscheln sich flauschige Kegelrobbenbabys an ihre Mütter, während der Winter Einzug hält. Sie kommen mit weichem, weißem Fell zur Welt, das sie wie ein kleiner Wintermantel warm hält. Später verlieren sie es und darunter kommt ihr graues Fell zum Vorschein! Vom 14. bis 18. Dezember zeigt der NDR ihre Welt rund um die Uhr im Livestream. Ein kleines Stück Nordseezauber für dich.', imageAlt:'Eine Kegelrobbe und ihr flauschiges Junges ruhen gemeinsam am Strand.', secondImageAlt:'Ein Robbenjunges kuschelt sich im Schnee an eine erwachsene Robbe.', linkText:'Mehr dazu beim NDR ↗'},
   4: {title:'Die Weihnachtsfilm-Top 10', text:'Kennst du die zehn erfolgreichsten Weihnachtsfilme nach weltweiten Kinoeinnahmen? Rate auf Deutsch oder Englisch.'},
   1: {title:'Willkommen zu unserem Winterkalender',text:'Ein kleiner Ort voller Freude für uns alle. Öffne jeden Tag ein Türchen und entdecke eine Überraschung – mit Geschichten und Gesichtern aus unserem Team.'},
   2: {title:'Die große Debatte', rounds:[
