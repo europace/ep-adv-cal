@@ -51,6 +51,8 @@ if(d.type==='hunt'){
  scroll.append(scene);const reset=document.createElement('button');reset.type='button';reset.className='hunt-reset';reset.textContent=t.huntReset;reset.onclick=()=>{found=0;buttons.forEach((button,i)=>{button.classList.remove('found');button.setAttribute('aria-pressed','false');button.setAttribute('aria-label',t.huntTarget(i+1))});updateStatus()};updateStatus();const controls=document.createElement('div');controls.className='hunt-controls';const progressGroup=document.createElement('div');progressGroup.className='hunt-progress-group';progressGroup.append(status,progress);controls.append(progressGroup,reset);content.append(controls,scroll)
 }
 if(d.image){const image=document.createElement('img');image.className='welcome-gif';image.src=d.image;image.alt=d.imageAlt;content.append(image)}
+if(d.secondImage){const image=document.createElement('img');image.className='welcome-gif';image.src=d.secondImage;image.alt=d.secondImageAlt;content.append(image)}
+if(d.link){const link=document.createElement('a');link.href=d.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent=d.linkText;content.append(link)}
 if(d.type==='fortune')renderFortune(content,language);
 if(d.type==='stockings')renderStockings(content,language);
 if(d.type==='tictactoe')renderTicTacToe(content,language);
