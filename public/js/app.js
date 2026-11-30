@@ -2,6 +2,7 @@ import { days, germanDays, placeholder } from './days.js';
 import { copy } from './strings.js';
 import { renderStockings } from './stockings.js';
 import { renderTicTacToe } from './tictactoe.js';
+import { renderGingerbread } from './gingerbread.js';
 import { renderMovies } from './movies.js';
 import { renderOddOneOut } from './odd-one-out.js';
 import { renderFortune } from './fortune-cookie.js';
@@ -53,6 +54,7 @@ if(d.image){const image=document.createElement('img');image.className='welcome-g
 if(d.type==='fortune')renderFortune(content,language);
 if(d.type==='stockings')renderStockings(content,language);
 if(d.type==='tictactoe')renderTicTacToe(content,language);
+if(d.type==='gingerbread')renderGingerbread(content,language);
 if(d.type==='movies')renderMovies(content,language);
 if(d.type==='songs'){const songLanguage=language;import('./songs.js?v=9').then(({renderSongs})=>{if(dialog.open&&title.isConnected)renderSongs(content,songLanguage)}).catch(()=>{if(dialog.open&&title.isConnected){const error=document.createElement('p');error.textContent=songLanguage==='de'?'Das Spiel konnte nicht geladen werden. Bitte versuche es erneut.':'The game could not be loaded. Please try again.';content.append(error)}})}
 if(d.type==='odd-one-out')renderOddOneOut(content,language);
