@@ -12,6 +12,13 @@ test('every day has a German translation and no extra ones', () => {
   assert.deepEqual(Object.keys(germanDays).sort(), Object.keys(days).sort());
 });
 
+test('gingerbread and tic-tac-toe are behind their new doors', () => {
+  assert.equal(days[8].type, 'gingerbread');
+  assert.equal(days[15].type, 'tictactoe');
+  assert.equal(days[13], undefined);
+  assert.ok(germanDays[8].text.includes('12. Dezember'));
+});
+
 test('every referenced asset exists, relative to the file that uses it', async () => {
   for (const file of files) {
     // CSS url() resolves against the stylesheet; JS and HTML paths resolve against the page.
