@@ -1,5 +1,6 @@
 // Edit this list to add your own days. Images can be relative paths, e.g. images/pet.jpg.
 export const days = {
+  18: {type:'story', icon:'🎅', title:'Tracking Santa, one line of code at a time', text:'How do you track the busiest sleigh in the world? With a little Christmas magic and a lot of clever code! Google has been mapping Santa’s journey since 2004, and its engineers even built a route algorithm for his Christmas Eve trip. Even Santa needs a tech team! While you wait, explore Santa’s village and try the festive games: make an elf, get elves dancing or have a go at coding. Then return on December 24 to follow Santa around the world. In 2025, tracking started at 11:00 a.m. German time; check the countdown on the site for this year’s takeoff.', link:'https://santatracker.google.com/intl/de/', linkText:'Explore Santa Tracker ↗'},
   8: {type:'gingerbread', icon:'🏠', title:'A gingerbread house', text:'Gingerbread House Day is on December 12! Help us decorate this house in time by playing Connect Four against the elf or Santa.'},
   12: {type:'north-pole', icon:'🎅', title:'Live from the North Pole', text:'Take a peek at the North Pole, where Santa and his helpers live! Children share their Christmas wishes in the livestream chat.'},
   11: {type:'songs', icon:'🎵', title:'The Christmas song top 10', text:'Can you name the ten most-streamed Christmas songs? Guess a title to hear a preview!'},
@@ -27,6 +28,7 @@ export const days = {
 };
 // Keep the English days above and add their German translations here.
 export const germanDays = {
+  18: {title:'Dem Weihnachtsmann auf der Spur – mit ein bisschen Code', text:'Wie verfolgt man den fleißigsten Schlitten der Welt? Mit ein bisschen Weihnachtszauber und jeder Menge cleverem Code! Google zeigt die Reise des Weihnachtsmanns seit 2004 auf der Karte. Die Entwicklerinnen und Entwickler haben sogar einen Routenalgorithmus für seine Fahrt an Heiligabend gebaut. Auch der Weihnachtsmann braucht eben ein Tech-Team! Bis dahin kannst du sein Dorf erkunden und weihnachtliche Spiele ausprobieren: Gestalte einen Wichtel, bring Wichtel zum Tanzen oder versuche dich am Programmieren. Am 24. Dezember kannst du dann seine Reise um die Welt verfolgen. 2025 ging es um 11 Uhr deutscher Zeit los; der Countdown auf der Seite zeigt, wann der Schlitten dieses Jahr startet.', linkText:'Santa Tracker entdecken ↗'},
   8: {title:'Ein Lebkuchenhaus', text:'Am 12. Dezember ist Lebkuchenhaustag! Hilf uns, dieses Haus rechtzeitig zu verzieren – mit einer Runde Vier gewinnt gegen den Wichtel oder den Weihnachtsmann.'},
   12: {title:'Live vom Nordpol', text:'Wirf einen Blick zum Nordpol, wo der Weihnachtsmann und seine Helfer wohnen! Im Livestream-Chat erzählen Kinder, welche Geschenke sie sich wünschen.'},
   11: {title:'Die Weihnachtslieder-Top 10', text:'Kennst du die zehn meistgestreamten Weihnachtslieder? Rate einen Titel und höre eine Hörprobe!'},
