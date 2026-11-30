@@ -3,6 +3,7 @@ import { copy } from './strings.js';
 import { renderStockings } from './stockings.js';
 import { renderTicTacToe } from './tictactoe.js';
 import { renderMovies } from './movies.js';
+import { renderFortune } from './fortune-cookie.js';
 
 let language='de';
 function translatedDay(n){const original=days[n];if(!original)return null;if(language==='en')return original;const translated=germanDays[n];if(!translated)return original;const result={...original,...translated};for(const key of ['entries','rounds'])if(translated[key])result[key]=translated[key].map((item,i)=>({...original[key][i],...item}));return result;}
@@ -40,6 +41,7 @@ if(d.type==='hunt'){
  scroll.append(scene);const reset=document.createElement('button');reset.type='button';reset.className='hunt-reset';reset.textContent=t.huntReset;reset.onclick=()=>{found=0;buttons.forEach((button,i)=>{button.classList.remove('found');button.setAttribute('aria-pressed','false');button.setAttribute('aria-label',t.huntTarget(i+1))});updateStatus()};updateStatus();const controls=document.createElement('div');controls.className='hunt-controls';const progressGroup=document.createElement('div');progressGroup.className='hunt-progress-group';progressGroup.append(status,progress);controls.append(progressGroup,reset);content.append(controls,scroll)
 }
 if(d.image){const image=document.createElement('img');image.className='welcome-gif';image.src=d.image;image.alt=d.imageAlt;content.append(image)}
+if(d.type==='fortune')renderFortune(content,language);
 if(d.type==='stockings')renderStockings(content,language);
 if(d.type==='tictactoe')renderTicTacToe(content,language);
 if(d.type==='movies')renderMovies(content,language);
@@ -49,7 +51,7 @@ if(d.type==='poll'){
  function renderPoll(){
   area.replaceChildren();
   if(index===d.rounds.length){
-   const done=document.createElement('div');done.className='poll-complete';const emoji=document.createElement('div');emoji.className='poll-celebration';emoji.textContent='✨';const heading=document.createElement('h3');heading.textContent=language==='de'?'Du hast dich entschieden!':'You picked your sides!';const caption=document.createElement('p');caption.textContent=language==='de'?'Die Debatte geht weiter – teile deine Antworten mit deinem Team.':'The debate goes on — compare your answers with your team.';const credit=document.createElement('p');credit.className='poll-credit';credit.append(document.createTextNode(language==='de'?'Fragen und Abstimmungsergebnisse von ':'Questions and voting results from '));const link=document.createElement('a');link.href='https://neal.fun/lets-settle-this/';link.target='_blank';link.rel='noopener noreferrer';link.textContent='neal.fun ↗';credit.append(link);const restart=document.createElement('button');restart.type='button';restart.className='poll-next';restart.textContent=t.again;restart.onclick=()=>{index=0;renderPoll()};done.append(emoji,heading,caption,credit,restart);area.append(done);return;
+   const done=document.createElement('div');done.className='poll-complete';const emoji=document.createElement('div');emoji.className='poll-celebration';emoji.textContent='✨';const heading=document.createElement('h3');heading.textContent=language==='de'?'Du hast dich entschieden!':'You picked your sides!';const caption=document.createElement('p');caption.textContent=language==='de'?'':'The debate goes on — compare your answers with your team.';const credit=document.createElement('p');credit.className='poll-credit';credit.append(document.createTextNode(language==='de'?'Fragen und Abstimmungsergebnisse von ':'Questions and voting results from '));const link=document.createElement('a');link.href='https://neal.fun/lets-settle-this/';link.target='_blank';link.rel='noopener noreferrer';link.textContent='neal.fun ↗';credit.append(link);const restart=document.createElement('button');restart.type='button';restart.className='poll-next';restart.textContent=t.again;restart.onclick=()=>{index=0;renderPoll()};done.append(emoji,heading,caption,credit,restart);area.append(done);return;
   }
   const round=d.rounds[index];const header=document.createElement('div');header.className='poll-header';const label=document.createElement('span');label.textContent=t.round(index+1,d.rounds.length);const count=document.createElement('span');count.textContent=`${index+1} / ${d.rounds.length}`;header.append(label,count);const track=document.createElement('div');track.className='poll-progress';track.setAttribute('aria-hidden','true');const fill=document.createElement('span');fill.style.width=`${(index+1)/d.rounds.length*100}%`;track.append(fill);const question=document.createElement('p');question.className='poll-question';question.textContent=round.question;area.append(header,track,question);
   if(round.image){const image=document.createElement('img');image.className='poll-image';image.src=round.image;image.alt=round.alt;area.append(image)}
