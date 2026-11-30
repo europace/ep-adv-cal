@@ -3,6 +3,7 @@ import { copy } from './strings.js';
 import { renderStockings } from './stockings.js';
 import { renderTicTacToe } from './tictactoe.js';
 import { renderMovies } from './movies.js';
+import { renderOddOneOut } from './odd-one-out.js';
 import { renderFortune } from './fortune-cookie.js';
 
 let language='de';
@@ -45,6 +46,7 @@ if(d.type==='fortune')renderFortune(content,language);
 if(d.type==='stockings')renderStockings(content,language);
 if(d.type==='tictactoe')renderTicTacToe(content,language);
 if(d.type==='movies')renderMovies(content,language);
+if(d.type==='odd-one-out')renderOddOneOut(content,language);
 if(d.type==='record'){
  const player=document.createElement('div');player.className='record-player';player.setAttribute('role','img');player.setAttribute('aria-label',language==='de'?'Plattenspieler mit einer Weihnachtslandschaft auf der Schallplatte':'Record player with a Christmas landscape on the record');
  player.innerHTML=`<div class="record-disc"><svg viewBox="0 0 300 300" aria-hidden="true"><defs><clipPath id="record-picture"><circle cx="150" cy="150" r="94"/></clipPath></defs><circle cx="150" cy="150" r="149" fill="#171b20"/><g fill="none" stroke="#667078" opacity=".35"><circle cx="150" cy="150" r="139"/><circle cx="150" cy="150" r="129"/><circle cx="150" cy="150" r="119"/><circle cx="150" cy="150" r="109"/><circle cx="150" cy="150" r="99"/></g><g clip-path="url(#record-picture)"><path fill="#28465c" d="M50 50h200v200H50z"/><circle cx="199" cy="93" r="22" fill="#f8e7b0"/><path fill="#edf5ef" d="M50 189 Q100 155 150 188 T250 173v77H50z"/><path fill="#315f4c" d="M70 189l22-59 22 59zm106 4 27-75 27 75zm-63 5 31-88 31 88z"/><path fill="#c0544b" d="M125 180h47v35h-47z"/><path fill="#f8f0dd" d="m119 181 29-27 30 27z"/><path fill="#f6d987" d="M141 192h10v14h-10z"/><g fill="#fff"><circle cx="105" cy="99" r="2"/><circle cx="160" cy="72" r="2"/><circle cx="75" cy="133" r="2"/><circle cx="231" cy="141" r="2"/><circle cx="181" cy="145" r="2"/></g></g><circle cx="150" cy="150" r="5" fill="#e7d4a9"/></svg></div><div class="record-arm"><span></span></div><div class="record-knob"></div>`;

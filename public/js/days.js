@@ -1,5 +1,6 @@
 // Edit this list to add your own days. Images can be relative paths, e.g. images/pet.jpg.
 export const days = {
+  10: {type:'odd-one-out', icon:'🎄', title:'Spot the odd one out', text:'Find the emoji that appears only once in each of ten levels as fast as you can!'},
   5: {type:'record', icon:'🎵', title:'A little Christmas music', text:'Let the record spin and settle in for a festive moment.'},
   4: {type:'movies', icon:'🎬', title:'The Christmas movie top 10', text:'Can you name the ten biggest Christmas movies at the worldwide box office? Guess in English or German.'},
   1: {type:'fortune', icon:'🍪', title:'A little fortune for you', text:'A little cookie, a big surprise: what does it have in store for you?'},
@@ -23,6 +24,7 @@ export const days = {
 };
 // Keep the English days above and add their German translations here.
 export const germanDays = {
+  10: {title:'Finde das andere Emoji', text:'Finde in zehn Leveln so schnell du kannst das Emoji, das nur einmal vorkommt!'},
   5: {title:'Ein bisschen Weihnachtsmusik', text:'Lass die Platte drehen und genieße einen weihnachtlichen Moment.'},
   4: {title:'Die Weihnachtsfilm-Top 10', text:'Kennst du die zehn erfolgreichsten Weihnachtsfilme nach weltweiten Kinoeinnahmen? Rate auf Deutsch oder Englisch.'},
   1: {title:'Ein kleiner Glückskeks für dich',text:'Ein kleiner Keks, eine große Überraschung: Was hält er für dich bereit?'},
