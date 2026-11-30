@@ -60,3 +60,55 @@ test('published debate results have two percentages that add up to 100', () => {
     assert.ok(round.votes > 0);
   }
 });
+
+test('door one uses all matching English and German fortunes', async () => {
+  const { fortunes } = await import('../public/js/fortunes.js');
+  const markdown = await readFile(join(site, '..', 'data', 'fortunes.md'), 'utf8');
+  const [, english, german] = markdown.split(/## (?:English|Deutsch)\n/);
+  for (const [language, section] of [['en', english], ['de', german]]) {
+    const source = [...section.matchAll(/^\d+\. (.+)$/gm)].map(match => match[1]);
+    assert.deepEqual(fortunes[language], source);
+    assert.ok(source.length > 0);
+  }
+  assert.equal(fortunes.en.length, fortunes.de.length);
+  assert.equal(days[1].type, 'fortune');
+});
+
+test('fortune cookie reveals a fortune after opening, including reduced motion', async () => {
+  const { renderFortune } = await import('../public/js/fortune-cookie.js');
+  const originalDocument = globalThis.document;
+  const originalMatchMedia = globalThis.matchMedia;
+  const originalTimeout = globalThis.setTimeout;
+  class Element {
+    constructor() { this.children = []; this.style = {}; this.hidden = false; }
+    append(...children) { this.children.push(...children); }
+    setAttribute() {}
+    addEventListener(type, callback) { this.callback = callback; }
+  }
+  try {
+    globalThis.document = { createElement: () => new Element() };
+    for (const reduced of [false, true]) {
+      const timers = [];
+      globalThis.matchMedia = () => ({ matches: reduced });
+      globalThis.setTimeout = callback => timers.push(callback);
+      const content = new Element();
+      renderFortune(content, 'de');
+      const [cookie, hint, paper] = content.children[0].children;
+      assert.equal(paper.hidden, true);
+      cookie.callback();
+      assert.equal(cookie.disabled, true);
+      assert.equal(hint.hidden, true);
+      if (!reduced) {
+        assert.equal(timers.length, 4);
+        for (const timer of timers) timer();
+      }
+      assert.equal(paper.hidden, false);
+      assert.ok(paper.children[2].textContent.length > 0);
+      assert.equal(cookie.style.backgroundPosition, '100% 100%');
+    }
+  } finally {
+    globalThis.document = originalDocument;
+    globalThis.matchMedia = originalMatchMedia;
+    globalThis.setTimeout = originalTimeout;
+  }
+});

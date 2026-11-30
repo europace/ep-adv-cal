@@ -2,7 +2,7 @@
 export const days = {
   5: {type:'record', icon:'🎵', title:'A little Christmas music', text:'Let the record spin and settle in for a festive moment.'},
   4: {type:'movies', icon:'🎬', title:'The Christmas movie top 10', text:'Can you name the ten biggest Christmas movies at the worldwide box office? Guess in English or German.'},
-  1: {type:'story', icon:'✨', title:'Welcome to our winter calendar', text:'A little corner of joy for our people. Each day, open a door for a small surprise—made even sweeter by the stories and faces we share.', gif: 'assets/images/day-01.gif'},
+  1: {type:'fortune', icon:'🍪', title:'A little fortune for you', text:'A little cookie, a big surprise: what does it have in store for you?'},
   2: {type:'poll', icon:'🤔', title:'The Great Debate', rounds:[
     {question:'Is pineapple on pizza good?', choices:['Yes','No'], votes:13618367, percentages:[35,65], verdict:'Pineapple on pizza is not good.'},
     {question:'Pepsi or Coke?', choices:['Pepsi','Coke'], votes:13617721, percentages:[34,66], verdict:'Coke is better.'},
@@ -25,7 +25,7 @@ export const days = {
 export const germanDays = {
   5: {title:'Ein bisschen Weihnachtsmusik', text:'Lass die Platte drehen und genieße einen weihnachtlichen Moment.'},
   4: {title:'Die Weihnachtsfilm-Top 10', text:'Kennst du die zehn erfolgreichsten Weihnachtsfilme nach weltweiten Kinoeinnahmen? Rate auf Deutsch oder Englisch.'},
-  1: {title:'Willkommen zu unserem Winterkalender',text:'Ein kleiner Ort voller Freude für uns alle. Öffne jeden Tag ein Türchen und entdecke eine Überraschung – mit Geschichten und Gesichtern aus unserem Team.'},
+  1: {title:'Ein kleiner Glückskeks für dich',text:'Ein kleiner Keks, eine große Überraschung: Was hält er für dich bereit?'},
   2: {title:'Die große Debatte', rounds:[
     {question:'Ist Ananas auf Pizza lecker?', choices:['Ja','Nein'], verdict:'Ananas auf Pizza ist nicht lecker.'},
     {question:'Pepsi oder Cola?', choices:['Pepsi','Coca-Cola'], verdict:'Coca-Cola ist besser.'},
