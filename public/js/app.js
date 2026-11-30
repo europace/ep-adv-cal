@@ -7,6 +7,14 @@ import { renderOddOneOut } from './odd-one-out.js';
 import { renderFortune } from './fortune-cookie.js';
 
 let language='de';
+let youtubeApi;
+function loadYouTubeApi(){
+ if(window.YT?.Player)return Promise.resolve(window.YT);
+ return youtubeApi ||= new Promise((resolve,reject)=>{
+  window.onYouTubeIframeAPIReady=()=>resolve(window.YT);
+  const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.onerror=reject;document.head.append(script);
+ });
+}
 function translatedDay(n){const original=days[n];if(!original)return null;if(language==='en')return original;const translated=germanDays[n];if(!translated)return original;const result={...original,...translated};for(const key of ['entries','rounds'])if(translated[key])result[key]=translated[key].map((item,i)=>({...original[key][i],...item}));return result;}
 const dialog=document.querySelector('#modal'), content=document.querySelector('#content'), grid=document.querySelector('#doors');
 function berlinDate(){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());return Object.fromEntries(parts.map(p=>[p.type,p.value]));}
@@ -48,6 +56,11 @@ if(d.type==='tictactoe')renderTicTacToe(content,language);
 if(d.type==='movies')renderMovies(content,language);
 if(d.type==='songs'){const songLanguage=language;import('./songs.js?v=9').then(({renderSongs})=>{if(dialog.open&&title.isConnected)renderSongs(content,songLanguage)}).catch(()=>{if(dialog.open&&title.isConnected){const error=document.createElement('p');error.textContent=songLanguage==='de'?'Das Spiel konnte nicht geladen werden. Bitte versuche es erneut.':'The game could not be loaded. Please try again.';content.append(error)}})}
 if(d.type==='odd-one-out')renderOddOneOut(content,language);
+if(d.type==='north-pole'){
+ const video=document.createElement('iframe');video.className='record-video';video.title=d.title;video.src='https://www.youtube.com/embed/KIc_EKADsOI?autoplay=1&mute=1&playsinline=1&enablejsapi=1';video.allow='autoplay; encrypted-media; picture-in-picture';video.allowFullscreen=true;
+ const link=document.createElement('a');link.href='https://www.youtube.com/watch?v=KIc_EKADsOI';link.target='_blank';link.rel='noopener noreferrer';link.textContent=language==='de'?'Livestream und Chat auf YouTube öffnen ↗':'Open the livestream and chat on YouTube ↗';content.append(video,link);
+ loadYouTubeApi().then(YT=>{if(video.isConnected&&dialog.open){let retried=false;new YT.Player(video,{events:{onReady:event=>{event.target.setVolume(40);event.target.unMute();event.target.playVideo()},onAutoplayBlocked:event=>{if(!retried){retried=true;event.target.mute();event.target.playVideo()}}}})}}).catch(()=>{});
+}
 if(d.type==='record'){
  const player=document.createElement('div');player.className='record-player';player.setAttribute('role','img');player.setAttribute('aria-label',language==='de'?'Plattenspieler mit einer Weihnachtslandschaft auf der Schallplatte':'Record player with a Christmas landscape on the record');
  player.innerHTML=`<div class="record-disc"><svg viewBox="0 0 300 300" aria-hidden="true"><defs><clipPath id="record-picture"><circle cx="150" cy="150" r="94"/></clipPath></defs><circle cx="150" cy="150" r="149" fill="#171b20"/><g fill="none" stroke="#667078" opacity=".35"><circle cx="150" cy="150" r="139"/><circle cx="150" cy="150" r="129"/><circle cx="150" cy="150" r="119"/><circle cx="150" cy="150" r="109"/><circle cx="150" cy="150" r="99"/></g><g clip-path="url(#record-picture)"><path fill="#28465c" d="M50 50h200v200H50z"/><circle cx="199" cy="93" r="22" fill="#f8e7b0"/><path fill="#edf5ef" d="M50 189 Q100 155 150 188 T250 173v77H50z"/><path fill="#315f4c" d="M70 189l22-59 22 59zm106 4 27-75 27 75zm-63 5 31-88 31 88z"/><path fill="#c0544b" d="M125 180h47v35h-47z"/><path fill="#f8f0dd" d="m119 181 29-27 30 27z"/><path fill="#f6d987" d="M141 192h10v14h-10z"/><g fill="#fff"><circle cx="105" cy="99" r="2"/><circle cx="160" cy="72" r="2"/><circle cx="75" cy="133" r="2"/><circle cx="231" cy="141" r="2"/><circle cx="181" cy="145" r="2"/></g></g><circle cx="150" cy="150" r="5" fill="#e7d4a9"/></svg></div><div class="record-arm"><span></span></div><div class="record-knob"></div>`;

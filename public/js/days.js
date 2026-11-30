@@ -1,5 +1,6 @@
 // Edit this list to add your own days. Images can be relative paths, e.g. images/pet.jpg.
 export const days = {
+  12: {type:'north-pole', icon:'🎅', title:'Live from the North Pole', text:'Take a peek at the North Pole, where Santa and his helpers live! Children share their Christmas wishes in the livestream chat.'},
   11: {type:'songs', icon:'🎵', title:'The Christmas song top 10', text:'Can you name the ten most-streamed Christmas songs? Guess a title to hear a preview!'},
   10: {type:'odd-one-out', icon:'🎄', title:'Spot the odd one out', text:'Find the emoji that appears only once in each of ten levels as fast as you can!'},
   5: {type:'record', icon:'🎵', title:'A little Christmas music', text:'Let the record spin and settle in for a festive moment.'},
@@ -25,6 +26,7 @@ export const days = {
 };
 // Keep the English days above and add their German translations here.
 export const germanDays = {
+  12: {title:'Live vom Nordpol', text:'Wirf einen Blick zum Nordpol, wo der Weihnachtsmann und seine Helfer wohnen! Im Livestream-Chat erzählen Kinder, welche Geschenke sie sich wünschen.'},
   11: {title:'Die Weihnachtslieder-Top 10', text:'Kennst du die zehn meistgestreamten Weihnachtslieder? Rate einen Titel und höre eine Hörprobe!'},
   10: {title:'Finde das andere Emoji', text:'Finde in zehn Leveln so schnell du kannst das Emoji, das nur einmal vorkommt!'},
   5: {title:'Ein bisschen Weihnachtsmusik', text:'Lass die Platte drehen und genieße einen weihnachtlichen Moment.'},
