@@ -23,13 +23,14 @@ test('the logo unlocks all doors on the fourth click', async () => {
     await import('../public/js/app.js');
     const door = n => elements['#doors'].children[n - 1].children[0];
     assert.ok(door(1).attributes['aria-label'].includes(copy.de.openLabel));
-    assert.ok(door(2).attributes['aria-label'].includes(copy.de.lockedLabel));
-    door(2).click();
+    assert.ok(door(2).attributes['aria-label'].includes(copy.de.openLabel));
+    assert.ok(door(3).attributes['aria-label'].includes(copy.de.lockedLabel));
+    door(3).click();
     assert.equal(played.length, 0);
     timers.at(-1)();
     assert.equal(elements['#content'].children[0].textContent, 'Noch ein bisschen Geduld!');
     reducedMotion = true;
-    door(2).click();
+    door(3).click();
     assert.equal(played.length, 0);
     timers.at(-1)();
     for (let i = 0; i < 3; i++) elements['.brand-logo'].onclick();

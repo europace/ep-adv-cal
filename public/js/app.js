@@ -21,7 +21,7 @@ const dialog=document.querySelector('#modal'), content=document.querySelector('#
 function berlinDate(){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());return Object.fromEntries(parts.map(p=>[p.type,p.value]));}
 const decorations=['⭐','🔔','🎁','❄️','🧦','🎄','🍪','🦌','🎀','⛄','🍬','🧸','🌟','🛷','🧣','🧤','🕊️','🍊','🧁','🥨','🍫','🎺','🪵','🎅'];
 // Change each value to open or close the corresponding door.
-const doorStates=[true,...Array(23).fill(false)];
+const doorStates=[true,true,...Array(22).fill(false)];
 let logoClicks=0;
 const revealedDoors=new Set();
 let openingDoor=false;
