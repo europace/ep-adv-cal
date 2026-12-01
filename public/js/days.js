@@ -1,5 +1,6 @@
 // Edit this list to add your own days. Images can be relative paths, e.g. images/pet.jpg.
 export const days = {
+  20: {type:'story', icon:'🥒', title:'The Christmas pickle', text:'A pickle on the Christmas tree? In this playful tradition, a pickle ornament is hidden among the branches. Whoever finds it first gets a little extra gift or good luck for the coming year. Though often said to be German, the tradition is better known in the United States. Why not hide a pickle on your own tree this Christmas?'},
   4: {type:'movies', icon:'🎬', title:'The Christmas movie top 10', text:'Can you name the ten biggest Christmas movies at the worldwide box office? Guess in English or German.'},
   1: {type:'story', icon:'✨', title:'Welcome to our winter calendar', text:'A little corner of joy for our people. Each day, open a door for a small surprise—made even sweeter by the stories and faces we share.', gif: 'assets/images/day-01.gif'},
   2: {type:'poll', icon:'🤔', title:'The Great Debate', rounds:[
@@ -22,6 +23,7 @@ export const days = {
 };
 // Keep the English days above and add their German translations here.
 export const germanDays = {
+  20: {title:'Die Weihnachtsgurke', text:'Eine Gurke am Weihnachtsbaum? Bei diesem fröhlichen Brauch wird eine Gurke als Christbaumschmuck zwischen den Zweigen versteckt. Wer sie zuerst entdeckt, bekommt ein kleines Extra-Geschenk oder Glück für das kommende Jahr. Obwohl der Brauch oft als deutsch gilt, ist er in den USA bekannter. Wie wäre es, dieses Jahr selbst eine Gurke im Baum zu verstecken?'},
   4: {title:'Die Weihnachtsfilm-Top 10', text:'Kennst du die zehn erfolgreichsten Weihnachtsfilme nach weltweiten Kinoeinnahmen? Rate auf Deutsch oder Englisch.'},
   1: {title:'Willkommen zu unserem Winterkalender',text:'Ein kleiner Ort voller Freude für uns alle. Öffne jeden Tag ein Türchen und entdecke eine Überraschung – mit Geschichten und Gesichtern aus unserem Team.'},
   2: {title:'Die große Debatte', rounds:[
