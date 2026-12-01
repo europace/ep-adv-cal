@@ -118,7 +118,8 @@ header{justify-content:flex-end}
 
 /* Door content: Europace-inspired lavender and aqua */
 dialog{color-scheme:light;width:min(650px,calc(100% - 28px));max-height:90vh;border:0;border-radius:24px;background:#f9f8ff;color:#151c39;box-shadow:0 30px 100px #10112c80}
-dialog::backdrop{background:#10172dbb;backdrop-filter:blur(8px)}
+dialog::backdrop{background:#10172ddd;backdrop-filter:none}
+body:has(dialog[open]) .flake{animation-play-state:paused}
 .modal-inner{padding:32px 40px 40px;background:radial-gradient(ellipse at 0 0,#ded4fa 0,transparent 48%),radial-gradient(ellipse at 100% 0,#c9f7f6 0,transparent 45%),#f9f8ff}
 .modal-top{justify-content:flex-end}
 .close{display:grid;place-items:center;width:42px;height:42px;background:#ffffffa8;color:#202649;font-size:25px;line-height:1;transition:background .2s,transform .2s}
