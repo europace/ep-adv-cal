@@ -2,16 +2,27 @@ import { days, germanDays, placeholder } from './days.js';
 import { copy } from './strings.js';
 import { renderStockings } from './stockings.js';
 import { renderTicTacToe } from './tictactoe.js';
+import { renderGingerbread } from './gingerbread.js';
 import { renderMovies } from './movies.js';
+import { renderOddOneOut } from './odd-one-out.js';
+import { renderFortune } from './fortune-cookie.js';
 
 let language='de';
+let youtubeApi;
+function loadYouTubeApi(){
+ if(window.YT?.Player)return Promise.resolve(window.YT);
+ return youtubeApi ||= new Promise((resolve,reject)=>{
+  window.onYouTubeIframeAPIReady=()=>resolve(window.YT);
+  const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.onerror=reject;document.head.append(script);
+ });
+}
 function translatedDay(n){const original=days[n];if(!original)return null;if(language==='en')return original;const translated=germanDays[n];if(!translated)return original;const result={...original,...translated};for(const key of ['entries','rounds'])if(translated[key])result[key]=translated[key].map((item,i)=>({...original[key][i],...item}));return result;}
 const dialog=document.querySelector('#modal'), content=document.querySelector('#content'), grid=document.querySelector('#doors');
 function berlinDate(){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());return Object.fromEntries(parts.map(p=>[p.type,p.value]));}
 const decorations=['⭐','🔔','🎁','❄️','🧦','🎄','🍪','🦌','🎀','⛄','🍬','🧸','🌟','🛷','🧣','🧤','🕊️','🍊','🧁','🥨','🍫','🎺','🪵','🎅'];
 // Change each value to open or close the corresponding door.
-const doorStates=[true,true,true,true,true,true,true,true,true,true,true,true,
-                  false,false,false,false,false,false,false,false,false,false,false,false];
+const doorStates=[true,...Array(23).fill(false)];
+let logoClicks=0;
 const revealedDoors=new Set();
 let openingDoor=false;
 const doorSound=new Audio();
@@ -40,16 +51,32 @@ if(d.type==='hunt'){
  scroll.append(scene);const reset=document.createElement('button');reset.type='button';reset.className='hunt-reset';reset.textContent=t.huntReset;reset.onclick=()=>{found=0;buttons.forEach((button,i)=>{button.classList.remove('found');button.setAttribute('aria-pressed','false');button.setAttribute('aria-label',t.huntTarget(i+1))});updateStatus()};updateStatus();const controls=document.createElement('div');controls.className='hunt-controls';const progressGroup=document.createElement('div');progressGroup.className='hunt-progress-group';progressGroup.append(status,progress);controls.append(progressGroup,reset);content.append(controls,scroll)
 }
 if(d.image){const image=document.createElement('img');image.className='welcome-gif';image.src=d.image;image.alt=d.imageAlt;content.append(image)}
+if(d.secondImage){const image=document.createElement('img');image.className='welcome-gif';image.src=d.secondImage;image.alt=d.secondImageAlt;content.append(image)}
+if(d.link){const link=document.createElement('a');link.href=d.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent=d.linkText;content.append(link)}
+if(d.type==='fortune')renderFortune(content,language);
 if(d.type==='stockings')renderStockings(content,language);
 if(d.type==='tictactoe')renderTicTacToe(content,language);
+if(d.type==='gingerbread')renderGingerbread(content,language);
 if(d.type==='movies')renderMovies(content,language);
+if(d.type==='songs'){const songLanguage=language;import('./songs.js?v=9').then(({renderSongs})=>{if(dialog.open&&title.isConnected)renderSongs(content,songLanguage)}).catch(()=>{if(dialog.open&&title.isConnected){const error=document.createElement('p');error.textContent=songLanguage==='de'?'Das Spiel konnte nicht geladen werden. Bitte versuche es erneut.':'The game could not be loaded. Please try again.';content.append(error)}})}
+if(d.type==='odd-one-out')renderOddOneOut(content,language);
+if(d.type==='north-pole'){
+ const video=document.createElement('iframe');video.className='record-video';video.title=d.title;video.src='https://www.youtube.com/embed/KIc_EKADsOI?autoplay=1&mute=1&playsinline=1&enablejsapi=1';video.allow='autoplay; encrypted-media; picture-in-picture';video.allowFullscreen=true;
+ const link=document.createElement('a');link.href='https://www.youtube.com/watch?v=KIc_EKADsOI';link.target='_blank';link.rel='noopener noreferrer';link.textContent=language==='de'?'Livestream und Chat auf YouTube öffnen ↗':'Open the livestream and chat on YouTube ↗';content.append(video,link);
+ loadYouTubeApi().then(YT=>{if(video.isConnected&&dialog.open){let retried=false;new YT.Player(video,{events:{onReady:event=>{event.target.setVolume(40);event.target.unMute();event.target.playVideo()},onAutoplayBlocked:event=>{if(!retried){retried=true;event.target.mute();event.target.playVideo()}}}})}}).catch(()=>{});
+}
+if(d.type==='record'){
+ const player=document.createElement('div');player.className='record-player';player.setAttribute('role','img');player.setAttribute('aria-label',language==='de'?'Plattenspieler mit einer Weihnachtslandschaft auf der Schallplatte':'Record player with a Christmas landscape on the record');
+ player.innerHTML=`<div class="record-disc"><svg viewBox="0 0 300 300" aria-hidden="true"><defs><clipPath id="record-picture"><circle cx="150" cy="150" r="94"/></clipPath></defs><circle cx="150" cy="150" r="149" fill="#171b20"/><g fill="none" stroke="#667078" opacity=".35"><circle cx="150" cy="150" r="139"/><circle cx="150" cy="150" r="129"/><circle cx="150" cy="150" r="119"/><circle cx="150" cy="150" r="109"/><circle cx="150" cy="150" r="99"/></g><g clip-path="url(#record-picture)"><path fill="#28465c" d="M50 50h200v200H50z"/><circle cx="199" cy="93" r="22" fill="#f8e7b0"/><path fill="#edf5ef" d="M50 189 Q100 155 150 188 T250 173v77H50z"/><path fill="#315f4c" d="M70 189l22-59 22 59zm106 4 27-75 27 75zm-63 5 31-88 31 88z"/><path fill="#c0544b" d="M125 180h47v35h-47z"/><path fill="#f8f0dd" d="m119 181 29-27 30 27z"/><path fill="#f6d987" d="M141 192h10v14h-10z"/><g fill="#fff"><circle cx="105" cy="99" r="2"/><circle cx="160" cy="72" r="2"/><circle cx="75" cy="133" r="2"/><circle cx="231" cy="141" r="2"/><circle cx="181" cy="145" r="2"/></g></g><circle cx="150" cy="150" r="5" fill="#e7d4a9"/></svg></div><div class="record-arm"><span></span></div><div class="record-knob"></div>`;
+ const video=document.createElement('iframe');video.className='record-video';video.title=language==='de'?'Weihnachtsmusik auf YouTube':'Christmas music on YouTube';video.allow='autoplay; encrypted-media; picture-in-picture';video.allowFullscreen=true;content.append(player,video);setTimeout(()=>{if(video.isConnected&&dialog.open)video.src='https://www.youtube.com/embed/d1pPreWEgjE?autoplay=1&playsinline=1'},1000);
+}
 if(d.type==='gallery'){let index=0;const area=document.createElement('div');area.setAttribute('aria-live','polite');content.append(area);function renderPet(){area.replaceChildren();const e=d.entries[index];const card=document.createElement('div');card.className='card pet-card';const image=document.createElement('div');image.className='card-image';if(e.image){const img=document.createElement('img');img.src=e.image;img.alt=e.alt||e.name;image.append(img)}else image.textContent=e.icon||'✦';const name=document.createElement('strong');name.textContent=e.name;const caption=document.createElement('p');caption.textContent=e.text;card.append(image,name,caption);const nav=document.createElement('div');nav.className='pet-nav';const previous=document.createElement('button');previous.type='button';previous.textContent=t.previous;previous.disabled=index===0;previous.onclick=()=>{index--;renderPet()};const count=document.createElement('span');count.className='pet-count';count.textContent=`${index+1} / ${d.entries.length}`;const next=document.createElement('button');next.type='button';next.textContent=t.next;next.disabled=index===d.entries.length-1;next.onclick=()=>{index++;renderPet()};nav.append(previous,count,next);area.append(card,nav)}if(d.entries.length)renderPet()}
 if(d.type==='poll'){
  let index=0;const area=document.createElement('div');area.className='poll';content.append(area);
  function renderPoll(){
   area.replaceChildren();
   if(index===d.rounds.length){
-   const done=document.createElement('div');done.className='poll-complete';const emoji=document.createElement('div');emoji.className='poll-celebration';emoji.textContent='✨';const heading=document.createElement('h3');heading.textContent=language==='de'?'Du hast dich entschieden!':'You picked your sides!';const caption=document.createElement('p');caption.textContent=language==='de'?'Die Debatte geht weiter – teile deine Antworten mit deinem Team.':'The debate goes on — compare your answers with your team.';const credit=document.createElement('p');credit.className='poll-credit';credit.append(document.createTextNode(language==='de'?'Fragen und Abstimmungsergebnisse von ':'Questions and voting results from '));const link=document.createElement('a');link.href='https://neal.fun/lets-settle-this/';link.target='_blank';link.rel='noopener noreferrer';link.textContent='neal.fun ↗';credit.append(link);const restart=document.createElement('button');restart.type='button';restart.className='poll-next';restart.textContent=t.again;restart.onclick=()=>{index=0;renderPoll()};done.append(emoji,heading,caption,credit,restart);area.append(done);return;
+   const done=document.createElement('div');done.className='poll-complete';const emoji=document.createElement('div');emoji.className='poll-celebration';emoji.textContent='✨';const heading=document.createElement('h3');heading.textContent=language==='de'?'Du hast dich entschieden!':'You picked your sides!';const caption=document.createElement('p');caption.textContent=language==='de'?'':'The debate goes on — compare your answers with your team.';const credit=document.createElement('p');credit.className='poll-credit';credit.append(document.createTextNode(language==='de'?'Fragen und Abstimmungsergebnisse von ':'Questions and voting results from '));const link=document.createElement('a');link.href='https://neal.fun/lets-settle-this/';link.target='_blank';link.rel='noopener noreferrer';link.textContent='neal.fun ↗';credit.append(link);const restart=document.createElement('button');restart.type='button';restart.className='poll-next';restart.textContent=t.again;restart.onclick=()=>{index=0;renderPoll()};done.append(emoji,heading,caption,credit,restart);area.append(done);return;
   }
   const round=d.rounds[index];const header=document.createElement('div');header.className='poll-header';const label=document.createElement('span');label.textContent=t.round(index+1,d.rounds.length);const count=document.createElement('span');count.textContent=`${index+1} / ${d.rounds.length}`;header.append(label,count);const track=document.createElement('div');track.className='poll-progress';track.setAttribute('aria-hidden','true');const fill=document.createElement('span');fill.style.width=`${(index+1)/d.rounds.length*100}%`;track.append(fill);const question=document.createElement('p');question.className='poll-question';question.textContent=round.question;area.append(header,track,question);
   if(round.image){const image=document.createElement('img');image.className='poll-image';image.src=round.image;image.alt=round.alt;area.append(image)}
@@ -69,7 +96,8 @@ if(d.type==='recipes'){d.entries.forEach(recipe=>{const card=document.createElem
 if(!days[n]){const note=document.createElement('p');note.className='note';note.textContent=t.example;content.append(note)}dialog.showModal()}
 function renderLanguage(){const t=copy[language];document.documentElement.lang=language;document.title=language==='de'?'Der kleine Winterkalender':'The Little Winter Calendar';document.querySelector('.intro h1').textContent=language==='de'?'Adventskalender':'Advent calendar';grid.setAttribute('aria-label',t.calendarLabel);document.querySelector('.close').setAttribute('aria-label',t.close);const button=document.querySelector('#language');button.textContent=language==='de'?'Deutsch · DE':'English · EN';button.setAttribute('aria-label',t.switchLabel);renderDoors()}
 document.querySelector('#language').onclick=()=>{language=language==='de'?'en':'de';renderLanguage()};
-document.querySelector('.close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+document.querySelector('.brand-logo').onclick=()=>{if(++logoClicks===4){doorStates.fill(true);renderDoors()}};
+document.querySelector('.close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>content.replaceChildren());
 const snow=document.querySelector('#snow');for(let i=0;i<24;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%3?'·':'✻';f.style.left=`${(i*37)%100}%`;f.style.animationDuration=`${10+i%8}s`;f.style.animationDelay=`-${i%13}s`;f.style.fontSize=`${10+i%9}px`;snow.append(f)}renderLanguage();setTimeout(()=>{
  grid.hidden=false;
  const order=Array.from({length:24},(_,i)=>i+1);

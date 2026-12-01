@@ -134,7 +134,7 @@ const aliases = [
 ];
 const sequels = new Set([4, 10, 16, 18]);
 
-function normalize(value) {
+export function normalize(value) {
   return value.toLowerCase().replace(/[äöüß]/g, c => ({ä:'ae', ö:'oe', ü:'ue', ß:'ss'}[c]))
     .normalize('NFD').replace(/\p{M}/gu, '').replace(/[’'`]/g, '')
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/\s+/g, ' ')
@@ -142,7 +142,7 @@ function normalize(value) {
     .replace(/\b(part|teil)\b/g, '').replace(/\s+/g, ' ').trim();
 }
 
-function distance(a, b) {
+export function distance(a, b) {
   const d = Array.from({length:a.length + 1}, (_, i) => Array.from({length:b.length + 1}, (_, j) => i === 0 ? j : j === 0 ? i : 0));
   for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
     d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(a[i-1] === b[j-1] ? 0 : 1));
@@ -152,7 +152,7 @@ function distance(a, b) {
 }
 
 // Match each word once, permitting word order changes and small spelling errors.
-function wordScore(input, target) {
+export function wordScore(input, target) {
   const a = input.split(' '), b = target.split(' ');
   if (a.length !== b.length || a.length > 14) return Infinity;
   function compare(i, used, score) {
