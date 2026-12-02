@@ -1,4 +1,5 @@
-import { days, germanDays, placeholder } from './days.js';
+import { days, germanDays, placeholder } from './days.js?v=3';
+import { renderSantaJourney } from './santa-journey.js?v=6';
 import { copy } from './strings.js';
 import { renderStockings } from './stockings.js';
 import { renderTicTacToe } from './tictactoe.js';
@@ -53,6 +54,7 @@ if(d.image){const image=document.createElement('img');image.className='welcome-g
 if(d.secondImage){const image=document.createElement('img');image.className='welcome-gif';image.src=d.secondImage;image.alt=d.secondImageAlt;content.append(image)}
 if(d.link){const link=document.createElement('a');link.href=d.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent=d.linkText;content.append(link)}
 if(d.type==='fortune')renderFortune(content,language);
+if(d.type==='santa-journey')renderSantaJourney(content,d.entries,language,title,text);
 if(d.type==='stockings')renderStockings(content,language);
 if(d.type==='tictactoe')renderTicTacToe(content,language);
 if(d.type==='gingerbread')renderGingerbread(content,language);
