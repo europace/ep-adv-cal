@@ -1,6 +1,7 @@
 import { renderConnectFour } from './connect-four.js';
 
-export function renderGingerbread(content, language) {
+export function renderGingerbread(content, language, text) {
+  const houseText = text.textContent;
   const scene = document.createElement('div');
   scene.className = 'gingerbread-scene';
   scene.innerHTML = '<div class="gingerbread-house"><div class="gingerbread-wall front"><div class="gingerbread-gable"></div><span class="gingerbread-window left"></span><span class="gingerbread-window right"></span><span class="gingerbread-door"></span></div><div class="gingerbread-wall back"><div class="gingerbread-gable"></div><span class="gingerbread-window left"></span><span class="gingerbread-window right"></span></div><div class="gingerbread-wall side left-side"><span class="gingerbread-window left"></span><span class="gingerbread-window right"></span></div><div class="gingerbread-wall side right-side"><span class="gingerbread-window left"></span><span class="gingerbread-window right"></span></div><button type="button" class="gingerbread-roof roof-left"></button><button type="button" class="gingerbread-roof roof-right"></button></div>';
@@ -47,19 +48,18 @@ export function renderGingerbread(content, language) {
   const hint = document.createElement('span');
   hint.textContent = language === 'de' ? 'Ziehen oder drehen' : 'Drag or rotate';
   controls.insertBefore(hint, controls.lastChild);
-  const playButton = document.createElement('button');
-  playButton.type = 'button';
-  playButton.className = 'gingerbread-play';
-  playButton.textContent = language === 'de' ? 'Dach verzieren' : 'Decorate the roof';
-  content.append(scene, controls, playButton);
+  content.append(scene, controls);
+  let activeRoof = roof;
   const game = renderConnectFour(content, language, () => {
-    game.hidden = true; scene.hidden = false; controls.hidden = false; playButton.hidden = false; playButton.focus();
+    game.hidden = true; scene.hidden = false; controls.hidden = false; text.textContent = houseText; activeRoof.focus();
   }, board => {
     decorate(board);
     try { localStorage.setItem('gingerbread-roof', JSON.stringify(board)); } catch {}
   });
   game.hidden = true;
-  const openGame = () => { scene.hidden = true; controls.hidden = true; playButton.hidden = true; game.hidden = false; game.querySelector('.roof-game-column').focus(); };
-  for (const side of roofs) side.onclick = openGame;
-  playButton.onclick = openGame;
+  for (const side of roofs) side.onclick = () => {
+    activeRoof = side; scene.hidden = true; controls.hidden = true; game.hidden = false;
+    text.textContent = language === 'de' ? 'Wähle eine Spalte und lasse deinen roten Spielstein fallen. Wer zuerst vier eigene Spielsteine waagerecht, senkrecht oder diagonal verbindet, gewinnt.' : 'Choose a column to drop your red chip. The first to connect four of their chips horizontally, vertically or diagonally wins.';
+    game.querySelector('.roof-game-column').focus();
+  };
 }

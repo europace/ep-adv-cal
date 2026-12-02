@@ -60,7 +60,7 @@ if(d.type==='tictactoe')renderTicTacToe(content,language);
 if(d.type==='movies')renderMovies(content,language);
 if(d.type==='songs'){const songLanguage=language;import('./songs.js?v=12').then(({renderSongs})=>{if(dialog.open&&title.isConnected)renderSongs(content,songLanguage)}).catch(()=>{if(dialog.open&&title.isConnected){const error=document.createElement('p');error.textContent=songLanguage==='de'?'Das Spiel konnte nicht geladen werden. Bitte versuche es erneut.':'The game could not be loaded. Please try again.';content.append(error)}})}
 if(d.type==='odd-one-out')renderOddOneOut(content,language);
-if(d.type==='gingerbread')renderGingerbread(content,language);
+if(d.type==='gingerbread')renderGingerbread(content,language,text);
 if(d.type==='north-pole'){
  const video=document.createElement('iframe');video.className='record-video';video.title=d.title;video.src='https://www.youtube.com/embed/KIc_EKADsOI?autoplay=1&mute=1&playsinline=1&enablejsapi=1';video.allow='autoplay; encrypted-media; picture-in-picture';video.allowFullscreen=true;
  const link=document.createElement('a');link.href='https://www.youtube.com/watch?v=KIc_EKADsOI';link.target='_blank';link.rel='noopener noreferrer';link.textContent=language==='de'?'Livestream und Chat auf YouTube öffnen ↗':'Open the livestream and chat on YouTube ↗';content.append(video,link);
