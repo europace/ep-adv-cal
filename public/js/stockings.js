@@ -24,11 +24,12 @@ export function renderStockings(content, language) {
   const status = document.createElement('p');
   status.className = 'stocking-status';
   status.setAttribute('role', 'status');
+  const giftsDisplay = document.createElement('div'); giftsDisplay.className = 'stocking-gifts';
   const controls = document.createElement('div');
   controls.className = 'stocking-controls';
-  content.append(scene, status, controls);
+  content.append(scene, status, giftsDisplay, controls);
   function render() {
-    row.replaceChildren(); controls.replaceChildren();
+    row.replaceChildren(); controls.replaceChildren(); giftsDisplay.replaceChildren();
     const remaining = ['money', choice?.gift === 'gold' ? 'island' : 'gold', 'car', 'house'];
     let other = 0;
     for (let i = 0; i < 5; i++) {
@@ -37,9 +38,17 @@ export function renderStockings(content, language) {
       button.type = 'button'; button.className = 'stocking stocking-' + i;
       button.disabled = !!choice;
       button.setAttribute('aria-label', (de ? `Strumpf ${i + 1}` : `Stocking ${i + 1}`) + (i === 2 ? (de ? ', Münzen schauen heraus' : ', coins peeking out') : '') + (gift ? `: ${labels[gift]}` : ''));
-      button.innerHTML = `${i === 2 && !gift ? '<span class="peeking-coins" aria-hidden="true"><i></i><i></i></span>' : ''}<svg viewBox="0 0 90 125" aria-hidden="true"><path class="sock-body" d="M25 18h48v62c0 22-15 36-38 36H19C4 116 1 96 15 90l10-5z"/><path class="sock-heel" d="M25 71c16 1 20 13 12 23-5 7-17 10-29 9 0-6 3-11 7-13l10-5z"/><path class="sock-toe" d="M8 103c10 0 20 4 24 13H19c-7 0-11-5-11-13z"/><rect class="sock-cuff" x="20" y="9" width="58" height="22" rx="7"/><path class="sock-detail" d="M33 48h31M33 55h31"/></svg>${gift ? `<span class="stocking-gift"><span aria-hidden="true">${gift === 'coins' ? '<img src="assets/images/chocolate-coins.png" alt="">' : gift === 'gold' ? '<img src="assets/images/gold-nicholas.png" alt="">' : gift === 'nicholas' ? '<img src="assets/images/chocolate-nicholas.png" alt="">' : icons[gift]}</span>${labels[gift]}</span>` : ''}`;
+      button.innerHTML = `${i === 2 && !gift ? '<span class="peeking-coins" aria-hidden="true"><i></i><i></i></span>' : ''}<svg viewBox="0 0 90 125" aria-hidden="true"><path class="sock-body" d="M25 18h48v62c0 22-15 36-38 36H19C4 116 1 96 15 90l10-5z"/><path class="sock-heel" d="M25 71c16 1 20 13 12 23-5 7-17 10-29 9 0-6 3-11 7-13l10-5z"/><path class="sock-toe" d="M8 103c10 0 20 4 24 13H19c-7 0-11-5-11-13z"/><rect class="sock-cuff" x="20" y="9" width="58" height="22" rx="7"/><path class="sock-detail" d="M33 48h31M33 55h31"/></svg>`;
       button.onclick = () => { gifts = stockingGifts(); choice = {index:i, gift:gifts[i]}; render(); };
       row.append(button);
+      if (gift) {
+        const card = document.createElement('div'); card.className = 'gift-card';
+        const art = document.createElement('span'); art.className = 'gift-art'; art.setAttribute('aria-hidden', 'true');
+        if (['coins', 'gold', 'nicholas'].includes(gift)) { const img = document.createElement('img'); img.src = `assets/images/${{coins:'chocolate-coins', gold:'gold-nicholas', nicholas:'chocolate-nicholas'}[gift]}.png`; img.alt = ''; art.append(img); } else art.textContent = icons[gift];
+        const label = document.createElement('strong'); label.textContent = labels[gift];
+        const number = document.createElement('small'); number.textContent = de ? `Strumpf ${i + 1}` : `Stocking ${i + 1}`;
+        card.append(number, art, label); giftsDisplay.append(card);
+      }
     }
     status.textContent = choice ? (de ? `Dein Geschenk: ${labels[choice.gift]}!` : `Your gift: ${labels[choice.gift]}!`) : (de ? 'Wähle einen Strumpf und entdecke dein Geschenk.' : 'Choose a stocking to discover your gift.');
     if (choice && stage === 'choice') {
