@@ -5,7 +5,7 @@ import { renderTicTacToe } from './tictactoe.js';
 import { renderMovies } from './movies.js';
 import { renderFortune } from './fortune-cookie.js';
 import { renderOddOneOut } from './odd-one-out.js';
-import { renderGingerbread } from './gingerbread.js';
+import { renderGingerbread } from './gingerbread.js?v=2';
 import { renderSantaJourney } from './santa-journey.js?v=6';
 
 let language='de';
