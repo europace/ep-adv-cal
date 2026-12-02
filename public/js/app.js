@@ -1,4 +1,5 @@
-import { days, germanDays, placeholder } from './days.js';
+import { days, germanDays, placeholder } from './days.js?v=3';
+import { renderSantaJourney } from './santa-journey.js?v=6';
 import { copy } from './strings.js';
 import { renderStockings } from './stockings.js';
 import { renderTicTacToe } from './tictactoe.js';
@@ -40,6 +41,7 @@ if(d.type==='hunt'){
  scroll.append(scene);const reset=document.createElement('button');reset.type='button';reset.className='hunt-reset';reset.textContent=t.huntReset;reset.onclick=()=>{found=0;buttons.forEach((button,i)=>{button.classList.remove('found');button.setAttribute('aria-pressed','false');button.setAttribute('aria-label',t.huntTarget(i+1))});updateStatus()};updateStatus();const controls=document.createElement('div');controls.className='hunt-controls';const progressGroup=document.createElement('div');progressGroup.className='hunt-progress-group';progressGroup.append(status,progress);controls.append(progressGroup,reset);content.append(controls,scroll)
 }
 if(d.image){const image=document.createElement('img');image.className='welcome-gif';image.src=d.image;image.alt=d.imageAlt;content.append(image)}
+if(d.type==='santa-journey')renderSantaJourney(content,d.entries,language,title,text);
 if(d.type==='stockings')renderStockings(content,language);
 if(d.type==='tictactoe')renderTicTacToe(content,language);
 if(d.type==='movies')renderMovies(content,language);
