@@ -21,8 +21,7 @@ function translatedDay(n){const original=days[n];if(!original)return null;if(lan
 const dialog=document.querySelector('#modal'), content=document.querySelector('#content'), grid=document.querySelector('#doors');
 function berlinDate(){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());return Object.fromEntries(parts.map(p=>[p.type,p.value]));}
 const decorations=['⭐','🔔','🎁','❄️','🧦','🎄','🍪','🦌','🎀','⛄','🍬','🧸','🌟','🛷','🧣','🧤','🕊️','🍊','🧁','🥨','🍫','🎺','🪵','🎅'];
-// Change each value to open or close the corresponding door.
-const doorStates=[true,...Array(23).fill(false)];
+let allDoorsUnlocked=false;
 let logoClicks=0;
 const revealedDoors=new Set();
 let openingDoor=false;
@@ -30,7 +29,7 @@ const doorSound=new Audio();
 doorSound.src=doorSound.canPlayType('audio/ogg; codecs="vorbis"')?'assets/audio/door-open.ogg':'assets/audio/door-open.flac';
 doorSound.volume=.5;
 function playDoorSound(){doorSound.currentTime=0;doorSound.play().catch(()=>{})}
-function renderDoors(){const date=berlinDate();const christmasWeekday=new Date(Date.UTC(Number(date.year),11,25)).getUTCDay();const lastAdvent=25-(christmasWeekday||7);grid.replaceChildren();for(let n=1;n<=24;n++){const unlocked=doorStates[n-1];const advent=(n<=lastAdvent&&(lastAdvent-n)%7===0)?4-(lastAdvent-n)/7:0;const b=document.createElement('button');b.className='door';b.type='button';b.setAttribute('aria-label',`${copy[language].day} ${n}, ${unlocked?copy[language].openLabel:copy[language].lockedLabel}${advent?`, ${advent}. Advent`:''}`);b.innerHTML=`<span class="door-icon${advent?' advent-icon'+(unlocked?' is-lit':''):''}" aria-hidden="true">${advent?'<span class="advent-candle"></span>'.repeat(advent):decorations[n-1]}</span><span class="number">${n}</span><small>${unlocked?copy[language].open:(language==='de'?'BALD':'SOON')}</small>`;b.addEventListener('click',()=>{if(openingDoor)return;openingDoor=true;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;if(unlocked)playDoorSound();if(!reducedMotion){b.classList.add('opening');if(!unlocked)b.classList.add('opening-closed');slot.classList.add('is-opening')}setTimeout(()=>{openingDoor=false;b.classList.remove('opening','opening-closed');slot.classList.remove('is-opening');if(b.isConnected){if(unlocked)openDay(n);else showWaiting(n)}},reducedMotion?250:1250)});const slot=document.createElement('div');slot.className='door-slot'+(revealedDoors.has(n)?'':' awaiting');slot.append(b);grid.append(slot)}}
+function renderDoors(){const date=berlinDate();const christmasWeekday=new Date(Date.UTC(Number(date.year),11,25)).getUTCDay();const lastAdvent=25-(christmasWeekday||7);grid.replaceChildren();for(let n=1;n<=24;n++){const unlocked=allDoorsUnlocked||(Number(date.month)===12&&n<=Number(date.day));const advent=(n<=lastAdvent&&(lastAdvent-n)%7===0)?4-(lastAdvent-n)/7:0;const b=document.createElement('button');b.className='door';b.type='button';b.setAttribute('aria-label',`${copy[language].day} ${n}, ${unlocked?copy[language].openLabel:copy[language].lockedLabel}${advent?`, ${advent}. Advent`:''}`);b.innerHTML=`<span class="door-icon${advent?' advent-icon'+(unlocked?' is-lit':''):''}" aria-hidden="true">${advent?'<span class="advent-candle"></span>'.repeat(advent):decorations[n-1]}</span><span class="number">${n}</span><small>${unlocked?copy[language].open:(language==='de'?'BALD':'SOON')}</small>`;b.addEventListener('click',()=>{if(openingDoor)return;openingDoor=true;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;if(unlocked)playDoorSound();if(!reducedMotion){b.classList.add('opening');if(!unlocked)b.classList.add('opening-closed');slot.classList.add('is-opening')}setTimeout(()=>{openingDoor=false;b.classList.remove('opening','opening-closed');slot.classList.remove('is-opening');if(b.isConnected){if(unlocked)openDay(n);else showWaiting(n)}},reducedMotion?250:1250)});const slot=document.createElement('div');slot.className='door-slot'+(revealedDoors.has(n)?'':' awaiting');slot.append(b);grid.append(slot)}}
 function showWaiting(n){
  dialog.classList.remove('hunt-dialog', 'movies-dialog');content.replaceChildren();
  const title=document.createElement('h2');title.id='modal-title';title.textContent=language==='de'?'Noch ein bisschen Geduld!':'Just a little longer!';
@@ -98,7 +97,7 @@ if(d.type==='recipes'){d.entries.forEach(recipe=>{const card=document.createElem
 if(!days[n]){const note=document.createElement('p');note.className='note';note.textContent=t.example;content.append(note)}dialog.showModal()}
 function renderLanguage(){const t=copy[language];document.documentElement.lang=language;document.title=language==='de'?'Der kleine Winterkalender':'The Little Winter Calendar';document.querySelector('.intro h1').textContent=language==='de'?'Adventskalender':'Advent calendar';grid.setAttribute('aria-label',t.calendarLabel);document.querySelector('.close').setAttribute('aria-label',t.close);const button=document.querySelector('#language');button.textContent=language==='de'?'Deutsch · DE':'English · EN';button.setAttribute('aria-label',t.switchLabel);renderDoors()}
 document.querySelector('#language').onclick=()=>{language=language==='de'?'en':'de';renderLanguage()};
-document.querySelector('.brand-logo').onclick=()=>{if(++logoClicks===4){doorStates.fill(true);renderDoors()}};
+document.querySelector('.brand-logo').onclick=()=>{if(++logoClicks===4){allDoorsUnlocked=true;renderDoors()}};
 document.querySelector('.close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>content.replaceChildren());
 const snow=document.querySelector('#snow');for(let i=0;i<24;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%3?'·':'✻';f.style.left=`${(i*37)%100}%`;f.style.animationDuration=`${10+i%8}s`;f.style.animationDelay=`-${i%13}s`;f.style.fontSize=`${10+i%9}px`;snow.append(f)}renderLanguage();setTimeout(()=>{
  grid.hidden=false;
@@ -106,3 +105,6 @@ const snow=document.querySelector('#snow');for(let i=0;i<24;i++){const f=documen
  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
  order.forEach((n,i)=>setTimeout(()=>{revealedDoors.add(n);grid.children[n-1]?.classList.remove('awaiting')},i*100+Math.random()*60));
 },250);
+
+let renderedDate=berlinDate();
+setInterval(()=>{const date=berlinDate();if(date.year!==renderedDate.year||date.month!==renderedDate.month||date.day!==renderedDate.day){renderedDate=date;renderDoors()}},60000);
