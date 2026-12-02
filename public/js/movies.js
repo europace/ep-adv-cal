@@ -223,6 +223,8 @@ export function revealMessage(count, language) {
   return `${score} ${resultsMessage(count, language)}`;
 }
 
+const boxOffice = [552976825, 476684675, 365352546, 358994850, 350474504, 328972415, 325286646, 266831698, 245203167, 240031274];
+
 export function renderMovies(container, language) {
   const de = language === 'de';
   const text = de ? {
@@ -231,20 +233,19 @@ export function renderMovies(container, language) {
     wrong:'Leider kein Treffer. Versuch es mit einem anderen Titel!',
     again:'Den Film hast du schon gefunden!', hit:'Richtig! Ein weiterer Film für deine Liste. ✨',
     outside:(title, rank) => `Guter Tipp! „${title}“ liegt auf Platz ${rank} – knapp außerhalb der Top 10. ✨`,
-    done:'Alle zehn gefunden – filmreif! ✨', reveal:'Ergebnisse anzeigen', reset:'Noch einmal spielen', source:'Ranking: weltweite Kinoeinnahmen'
+    done:'Alle zehn gefunden – filmreif! ✨', reveal:'Ergebnisse anzeigen', reset:'Noch einmal spielen'
   } : {
     progress:n => `${n} of 10 found`, label:'Your movie guess', placeholder:'Type a movie title…', submit:'Guess',
     empty:'A movie is waiting here', initial:'',
     wrong:'Not quite a match. Try another title!',
     again:'You’ve already found that one!', hit:'That’s right! Another movie for your list. ✨',
     outside:(title, rank) => `Great guess! “${title}” is number ${rank}, just outside the top 10. ✨`,
-    done:'You found all ten – that’s a wrap! ✨', reveal:'Show results', reset:'Play again', source:'Ranking: worldwide box office'
+    done:'You found all ten – that’s a wrap! ✨', reveal:'Show results', reset:'Play again'
   };
   const game = document.createElement('section'); game.className = 'movies-game';
   const header = document.createElement('div'); header.className = 'movies-header';
   const progress = document.createElement('strong');
-  const source = document.createElement('span'); source.textContent = text.source;
-  header.append(progress, source);
+  header.append(progress);
   const track = document.createElement('div'); track.className = 'movies-progress'; track.setAttribute('aria-hidden', 'true');
   const fill = document.createElement('span'); track.append(fill);
   const board = document.createElement('ol'); board.className = 'movies-board';
@@ -252,8 +253,10 @@ export function renderMovies(container, language) {
     const row = document.createElement('li'); row.className = 'movies-row';
     const rank = document.createElement('span'); rank.className = 'movies-rank'; rank.textContent = String(movie.rank).padStart(2, '0');
     const name = document.createElement('span'); name.className = 'movies-name';
-    row.append(rank, name); board.append(row); return {row, name};
+    const chart = document.createElement('div'); chart.className = 'chart-detail'; const bar = document.createElement('span'); bar.className = 'chart-bar'; const value = document.createElement('span'); value.className = 'chart-value'; chart.append(bar, value); row.append(rank, name, chart); board.append(row); return {row, name, chart, bar, value};
   });
+  const axis = document.createElement('li'); axis.className = 'chart-axis'; axis.setAttribute('aria-label', de ? 'Kinoeinnahmen (Mio. US-Dollar)' : 'Box office (USD millions)'); axis.dataset.label = de ? 'Kinoeinnahmen · Mio. US-Dollar' : 'Box office · USD millions';
+  for (const tick of ['0','150','300','450','600']) { const mark = document.createElement('span'); mark.textContent = tick; axis.append(mark); } board.append(axis);
   const form = document.createElement('form'); form.className = 'movies-form';
   const label = document.createElement('label'); label.htmlFor = 'movie-guess'; label.textContent = text.label;
   const controls = document.createElement('div'); controls.className = 'movies-controls';
@@ -264,11 +267,12 @@ export function renderMovies(container, language) {
   const reveal = document.createElement('button'); reveal.type = 'button'; reveal.className = 'movies-reveal'; reveal.textContent = text.reveal;
   const reset = document.createElement('button'); reset.type = 'button'; reset.className = 'movies-reset'; reset.textContent = text.reset;
   const found = new Set();
+  let showAll = false;
   function draw() {
     progress.textContent = text.progress(found.size); fill.style.width = `${found.size * 10}%`;
-    rows.forEach(({row, name}, index) => {
-      const movie = movies[index], revealed = found.has(movie.rank);
-      row.classList.toggle('is-found', revealed); name.textContent = revealed ? movie[language] : text.empty;
+    rows.forEach(({row, name, chart, bar, value}, index) => {
+      const movie = movies[index], revealed = showAll || found.has(movie.rank);
+      row.classList.toggle('is-found', revealed); name.textContent = revealed ? `${movie[language]} (${movie.year})` : text.empty; bar.hidden = !revealed; value.hidden = !revealed; bar.style.width = `${boxOffice[index] / 600000000 * 100}%`; value.textContent = new Intl.NumberFormat(de ? 'de-DE' : 'en-US', {style:'currency', currency:'USD', maximumFractionDigits:0}).format(boxOffice[index]);
     });
   }
   form.addEventListener('submit', event => {
@@ -281,10 +285,10 @@ export function renderMovies(container, language) {
     input.focus();
   });
   reveal.addEventListener('click', () => {
-    rows.forEach(({row, name}, index) => { row.classList.add('is-found'); name.textContent = movies[index][language]; });
+    showAll = true; draw();
     status.textContent = revealMessage(found.size, language); reveal.hidden = true; input.disabled = true; submit.disabled = true;
   });
-  reset.addEventListener('click', () => { found.clear(); draw(); status.textContent = text.initial; reveal.hidden = false; input.disabled = false; submit.disabled = false; input.value = ''; input.focus(); });
+  reset.addEventListener('click', () => { found.clear(); showAll = false; draw(); status.textContent = text.initial; reveal.hidden = false; input.disabled = false; submit.disabled = false; input.value = ''; input.focus(); });
   status.textContent = text.initial; draw();
   const actions = document.createElement('div'); actions.className = 'movies-actions'; actions.append(reveal, reset);
   game.append(header, track, board, form, status, actions); container.append(game);

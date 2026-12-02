@@ -73,5 +73,5 @@ export function renderOddOneOut(container, language) {
   }
   action.textContent = text.start;
   action.addEventListener('click', () => { level = 0; times = []; results.replaceChildren(); action.hidden = true; draw(); });
-  game.append(header, status, board, results, action); container.append(game);
+  game.append(header, status, board, results, action); container.append(game); action.hidden = true; draw();
 }

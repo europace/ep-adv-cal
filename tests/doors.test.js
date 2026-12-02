@@ -28,6 +28,8 @@ test('the logo unlocks all doors on the fourth click', async () => {
     const door = n => elements['#doors'].children[n - 1].children[0];
     assert.ok(door(1).attributes['aria-label'].includes(copy.de.openLabel));
     assert.ok(door(2).attributes['aria-label'].includes(copy.de.lockedLabel));
+    assert.match(door(6).innerHTML, /advent-icon/);
+    assert.doesNotMatch(door(6).innerHTML, /is-lit/);
     now = '2026-12-01T23:00:00Z';
     refreshDoors();
     assert.ok(door(2).attributes['aria-label'].includes(copy.de.openLabel));
@@ -52,6 +54,7 @@ test('the logo unlocks all doors on the fourth click', async () => {
     assert.ok(door(24).attributes['aria-label'].includes(copy.de.lockedLabel));
     elements['.brand-logo'].onclick();
     for (let n = 1; n <= 24; n++) assert.ok(door(n).attributes['aria-label'].includes(copy.de.openLabel));
+    assert.match(door(6).innerHTML, /advent-icon is-lit/);
     door(2).click();
     assert.equal(played.at(-1), 'assets/audio/door-open.flac');
     timers.at(-1)();

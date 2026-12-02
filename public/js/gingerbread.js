@@ -25,7 +25,7 @@ export function renderGingerbread(content, language) {
     const saved = JSON.parse(localStorage.getItem('gingerbread-roof'));
     if (Array.isArray(saved) && saved.length === 6 && saved.every(row => Array.isArray(row) && row.length === 7 && row.every(chip => chip === null || chip === 'red' || chip === 'green'))) decorate(saved);
   } catch {} // Storage can be unavailable or contain invalid data.
-  for (const side of roofs) side.setAttribute('aria-label', language === 'de' ? 'Vier gewinnt auf dem Dach spielen' : 'Play Connect Four on the roof');
+  for (const side of roofs) side.setAttribute('aria-label', language === 'de' ? 'Dach verzieren' : 'Decorate the roof');
   let angle = -35;
   function rotate() { house.style.transform = `rotateX(-12deg) rotateY(${angle}deg)`; }
   rotate();
@@ -36,7 +36,7 @@ export function renderGingerbread(content, language) {
   scene.addEventListener('pointercancel', () => { startX = undefined; });
   const controls = document.createElement('div');
   controls.className = 'gingerbread-controls';
-  for (const [direction, symbol] of [[-1, '↶'], [1, '↷']]) {
+  for (const [direction, symbol] of [[-1, '⟲'], [1, '⟳']]) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = symbol;
@@ -50,7 +50,7 @@ export function renderGingerbread(content, language) {
   const playButton = document.createElement('button');
   playButton.type = 'button';
   playButton.className = 'gingerbread-play';
-  playButton.textContent = language === 'de' ? 'Vier gewinnt auf dem Dach spielen' : 'Play Connect Four on the roof';
+  playButton.textContent = language === 'de' ? 'Dach verzieren' : 'Decorate the roof';
   content.append(scene, controls, playButton);
   const game = renderConnectFour(content, language, () => {
     game.hidden = true; scene.hidden = false; controls.hidden = false; playButton.hidden = false; playButton.focus();

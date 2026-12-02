@@ -23,7 +23,7 @@ test('guessed songs can be replayed and reset hides their buttons', async () => 
   const { renderSongs } = await import('../public/js/songs.js');
   const originalDocument = globalThis.document, originalFetch = globalThis.fetch;
   class Element {
-    constructor(tag) { this.tag = tag; this.children = []; this.listeners = {}; this.style = {}; this.classList = {toggle() {}, add() {}}; this.isConnected = true; }
+    constructor(tag) { this.tag = tag; this.children = []; this.listeners = {}; this.style = {}; this.dataset = {}; this.classList = {toggle() {}, add() {}}; this.isConnected = true; }
     append(...children) { this.children.push(...children); }
     setAttribute() {}
     removeAttribute() {}
@@ -38,12 +38,15 @@ test('guessed songs can be replayed and reset hides their buttons', async () => 
   globalThis.fetch = async () => ({ok:true, json:async () => ({results:[{artistName:'Wham!', previewUrl:'https://example.com/audio', trackViewUrl:'https://example.com'}]})});
   try {
     const container = new Element('div'); renderSongs(container, 'en');
-    const game = container.children[0], board = game.children[2], row = board.children[1], replay = row.children[2];
+    const game = container.children[0], board = game.children[2], row = board.children[1], replay = row.children[0];
     const form = game.children[3], input = form.children[1].children[0];
     assert.equal(replay.hidden, true);
+    assert.equal(row.children[1].className, 'movies-rank');
     input.value = 'Last Christmas'; form.listeners.submit({preventDefault() {}});
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(replay.hidden, false);
+    assert.equal(row.children[3].children[0].hidden, false);
+    assert.equal(row.children[3].children[1].textContent, "about 2.29 billion streams");
     assert.equal(plays, 1);
     replay.listeners.click();
     await new Promise(resolve => setImmediate(resolve));
