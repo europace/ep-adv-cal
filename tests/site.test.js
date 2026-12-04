@@ -15,8 +15,8 @@ test('every day has a German translation and no extra ones', () => {
 test('gingerbread, travel game and tic-tac-toe are behind their doors', () => {
   assert.equal(days[8].type, 'gingerbread');
   assert.equal(days[15].type, 'tictactoe');
-  assert.equal(days[4].type, 'christmas-places');
-  assert.equal(days[13].type, 'christmas-tree');
+  assert.equal(days[13].type, 'christmas-places');
+  assert.equal(days[4].type, 'christmas-tree');
   assert.ok(germanDays[8].text.includes('12. Dezember'));
 });
 

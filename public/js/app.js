@@ -1,4 +1,4 @@
-import { days, germanDays, placeholder } from './days.js?v=10';
+import { days, germanDays, placeholder } from './days.js?v=11';
 import { renderChristmasTree } from './christmas-tree.js?v=14';
 import { copy } from './strings.js';
 import { renderStockings } from './stockings.js';
