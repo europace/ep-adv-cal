@@ -27,7 +27,7 @@ test('dragging, deleting, undo and image download work in both languages', () =>
   globalThis.requestAnimationFrame = () => 1; globalThis.cancelAnimationFrame = () => {};
   const pointer = (x, y) => ({ button: 0, pointerId: 1, clientX: x, clientY: y, preventDefault() {} });
   try {
-    assert.equal(days[4].type, 'christmas-tree'); assert.ok(germanDays[4].text);
+    assert.equal(days[13].type, 'christmas-tree'); assert.ok(germanDays[13].text);
     for (const language of ['en', 'de']) {
       const content = new Element('div'); renderChristmasTree(content, language);
       const [stage, panel, actions] = content.children[0].children;
