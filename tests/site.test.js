@@ -12,10 +12,11 @@ test('every day has a German translation and no extra ones', () => {
   assert.deepEqual(Object.keys(germanDays).sort(), Object.keys(days).sort());
 });
 
-test('gingerbread and tic-tac-toe are behind their new doors', () => {
+test('gingerbread, travel game and tic-tac-toe are behind their doors', () => {
   assert.equal(days[8].type, 'gingerbread');
   assert.equal(days[15].type, 'tictactoe');
-  assert.equal(days[13], undefined);
+  assert.equal(days[4].type, 'christmas-places');
+  assert.equal(days[13].type, 'christmas-tree');
   assert.ok(germanDays[8].text.includes('12. Dezember'));
 });
 
