@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { days, germanDays } from '../public/js/days.js';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public');
-const files = ['index.html', 'css/styles.css', 'js/app.js', 'js/days.js', 'js/strings.js', 'js/tictactoe.js'];
+const files = ['index.html', 'css/styles.css', 'js/app.js', 'js/days.js', 'js/strings.js', 'js/tictactoe.js', 'js/santa-rpg.js', 'js/santa-rpg-logic.js', 'js/santa-rpg-sprites.js'];
 
 test('every day has a German translation and no extra ones', () => {
   assert.deepEqual(Object.keys(germanDays).sort(), Object.keys(days).sort());
@@ -18,6 +18,11 @@ test('gingerbread, travel game and tic-tac-toe are behind their doors', () => {
   assert.equal(days[13].type, 'christmas-places');
   assert.equal(days[4].type, 'christmas-tree');
   assert.ok(germanDays[8].text.includes('12. Dezember'));
+});
+
+test('door 24 opens the Santa game, which is not a placeholder', () => {
+  assert.equal(days[24].type, 'santa-rpg');
+  assert.equal(germanDays[24].title, 'Santas Flucht');
 });
 
 test('every referenced asset exists, relative to the file that uses it', async () => {
