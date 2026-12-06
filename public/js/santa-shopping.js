@@ -1,4 +1,4 @@
-export const budget = 100000000;
+export const budget = 50000000;
 export const categories = [
   { en:'Creative', de:'Kreatives', emoji:'🎨', children:150000, gifts:[
     ['Crayons and coloring book','Stifte und Malbuch',5,45,'🖍️'], ['Sidewalk chalk','Straßenkreide',6,45,'🌈'], ['Origami kit','Origami-Set',8,50,'📄'], ['Watercolors','Wasserfarben',12,60,'🎨'], ['Modeling clay','Knete',15,65,''], ['Bracelet kit','Freundschaftsarmband-Set',18,65,'📿'], ['Craft box','Bastelkiste',25,70,'✂️'], ['Knitting kit','Strickset',30,70,'🧶'], ['Jewelry kit','Schmuckbastelset',40,75,'💎'], ['Drawing tablet','Zeichentablett',70,85,'✍️'], ['Instant camera','Sofortbildkamera',100,90,'📷'], ['Art workshop','Kunstworkshop',150,100,'🖼️']
