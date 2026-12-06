@@ -89,6 +89,16 @@ export function optimalShopping() {
   return { quantities, ...state };
 }
 
+export function shoppingFeedback(score, maximum, language) {
+  const de = language === 'de';
+  if (maximum != null && score >= maximum) return de ? '🏆 Perfekt! Du hast das bestmögliche Ergebnis erreicht!' : '🏆 Perfect! You reached the highest possible score!';
+  if (score >= 80) return de ? '🌟 Fantastisch! Die Wichtel staunen über dein Einkaufstalent.' : '🌟 Fantastic! The elves are amazed by your shopping skills.';
+  if (score >= 70) return de ? '🎄 Großartig! Du hast viele Weihnachtswünsche erfüllt.' : '🎄 Great job! You made many Christmas wishes come true.';
+  if (score >= 60) return de ? '🎁 Gut gemacht! Viele Kinder freuen sich über deine Geschenke.' : '🎁 Well done! Many children will enjoy your gifts.';
+  if (score >= 40) return de ? '🛷 Ein guter Anfang! Mit einer anderen Mischung geht noch mehr.' : '🛷 A good start! A different mix of gifts could go further.';
+  return de ? '🧝 Die Wichtel haben noch viel zu tun. Versuch eine andere Geschenkauswahl!' : '🧝 The elves still have work to do. Try a different mix of gifts!';
+}
+
 export function renderSantaShopping(content, language) {
   const de = language === 'de';
   const format = new Intl.NumberFormat(de ? 'de-DE' : 'en-GB');
@@ -157,8 +167,8 @@ export function renderSantaShopping(content, language) {
         : (de ? 'Bitte prüfe die Mengen und die Anzahl der Kinder pro Kategorie.' : 'Please check the quantities and the number of children in each category.');
       return;
     }
-    result.innerHTML = `<span>✨</span><strong>${format.format(Number(state.satisfaction.toFixed(2)))}%</strong><p>${de ? 'Zufriedenheit insgesamt' : 'overall satisfaction'}</p><small>${de ? 'Die Wichtel haben gerechnet: Jedes Kind zählt gleich viel, auch ohne Geschenk.' : 'The elves have done the maths: every child counts equally, including those without a gift.'}</small>`;
     const optimum = optimalShopping();
+    result.innerHTML = `<span>✨</span><strong>${state.satisfaction.toLocaleString(de ? 'de-DE' : 'en-GB', { maximumFractionDigits: 5 })}%</strong><p>${de ? 'Zufriedenheit insgesamt' : 'overall satisfaction'}</p><p>${shoppingFeedback(state.satisfaction, optimum?.satisfaction, language)}</p><small>${de ? 'Die Wichtel haben gerechnet: Jedes Kind zählt gleich viel, auch ohne Geschenk.' : 'The elves have done the maths: every child counts equally, including those without a gift.'}</small>`;
     if (optimum) {
       const maximum = document.createElement('p');
       maximum.className = 'shopping-maximum';
@@ -166,7 +176,7 @@ export function renderSantaShopping(content, language) {
       const plan = document.createElement('details');
       plan.className = 'shopping-plan';
       const heading = document.createElement('summary');
-      heading.textContent = de ? '🛒 Optimalen Einkaufsplan ansehen' : '🛒 See the optimal shopping plan';
+      heading.textContent = de ? '🛒 Einen optimalen Einkaufsplan ansehen' : '🛒 See one optimal shopping plan';
       const items = document.createElement('ul');
       let giftIndex = 0;
       for (const category of categories) for (const gift of category.gifts) {
@@ -178,7 +188,9 @@ export function renderSantaShopping(content, language) {
       }
       const total = document.createElement('p');
       total.textContent = `${de ? 'Gesamtkosten' : 'Total cost'}: €${format.format(optimum.cost)}`;
-      plan.append(heading, items, total);
+      const note = document.createElement('p');
+      note.textContent = de ? 'Es gibt mehrere optimale Einkaufspläne. Dies ist einer davon.' : 'There are multiple optimal shopping plans. This is one of them.';
+      plan.append(heading, note, items, total);
       result.append(maximum, plan);
     }
     result.hidden = false;

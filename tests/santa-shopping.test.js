@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { budget, calculateShopping, categories, optimalShopping, renderSantaShopping } from '../public/js/santa-shopping.js';
+import { budget, calculateShopping, categories, optimalShopping, renderSantaShopping, shoppingFeedback } from '../public/js/santa-shopping.js';
 import { days, germanDays } from '../public/js/days.js';
 
 test('door 23 has a translated catalog for one million children', () => {
@@ -87,4 +87,13 @@ test('checkout reports an overspent budget and accepts a zero balance', () => {
     assert.equal(result.hidden, false);
     assert.match(result.children[0].textContent, /81.0625%/);
   } finally { globalThis.document = originalDocument; }
+});
+
+
+test('shopping feedback uses the correct score boundaries in both languages', () => {
+  const maximum = optimalShopping().satisfaction;
+  const samples = [[0, '🧝'], [39.99999, '🧝'], [40, '🛷'], [59.99999, '🛷'], [60, '🎁'], [69.99999, '🎁'], [70, '🎄'], [79.99999, '🎄'], [80, '🌟'], [81.06249, '🌟'], [maximum, '🏆']];
+  for (const language of ['en', 'de']) for (const [score, emoji] of samples) {
+    assert.ok(shoppingFeedback(score, maximum, language).startsWith(emoji));
+  }
 });

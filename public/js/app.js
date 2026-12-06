@@ -9,7 +9,7 @@ import { renderOddOneOut } from './odd-one-out.js';
 import { renderGingerbread } from './gingerbread.js?v=2';
 import { renderSantaJourney } from './santa-journey.js?v=6';
 import { renderChristmasPlaces } from './christmas-places.js?v=7';
-import { renderSantaShopping } from './santa-shopping.js?v=5';
+import { renderSantaShopping } from './santa-shopping.js?v=6';
 import { renderSantaRpg } from './santa-rpg.js?v=12';
 
 let language='de';
