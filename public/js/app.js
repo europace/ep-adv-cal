@@ -1,4 +1,4 @@
-import { days, germanDays, placeholder } from './days.js?v=15';
+import { days, germanDays, placeholder } from './days.js?v=16';
 import { renderChristmasTree } from './christmas-tree.js?v=14';
 import { copy } from './strings.js';
 import { renderStockings } from './stockings.js';
@@ -10,6 +10,7 @@ import { renderGingerbread } from './gingerbread.js?v=2';
 import { renderSantaJourney } from './santa-journey.js?v=6';
 import { renderChristmasPlaces } from './christmas-places.js?v=7';
 import { renderSantaShopping } from './santa-shopping.js?v=6';
+import { renderSantaFamily } from './santa-family.js';
 import { renderSantaRpg } from './santa-rpg.js?v=12';
 
 let language='de';
@@ -67,6 +68,7 @@ if(d.type==='songs'){const songLanguage=language;import('./songs.js?v=12').then(
 if(d.type==='odd-one-out')renderOddOneOut(content,language);
 if(d.type==='gingerbread')renderGingerbread(content,language,text);
 if(d.type==='christmas-tree')renderChristmasTree(content,language);
+if(d.type==='santa-family')renderSantaFamily(content,language);
 if(d.type==='santa-rpg')renderSantaRpg(content,language);
 if(d.type==='santa-shopping')renderSantaShopping(content,language);
 if(d.type==='north-pole'){

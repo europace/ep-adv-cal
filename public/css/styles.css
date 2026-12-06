@@ -325,3 +325,21 @@ dialog.santa-rpg-dialog{width:min(760px,calc(100% - 28px))}
 .shopping-buy{display:block;width:100%;margin-top:18px;padding:15px;border:0;border-radius:12px;background:#6d4899;color:white;font:inherit;font-weight:700;cursor:pointer}.shopping-buy:disabled{opacity:.45;cursor:not-allowed}.shopping-result{margin-top:16px;padding:22px;text-align:center;border-radius:16px;background:#e9ddfa}.shopping-result span,.shopping-result strong{display:block}.shopping-result span{font-size:2rem}.shopping-result strong{font-size:3rem;line-height:1.1;color:#6d4899}.shopping-result p{margin:4px 0 10px;font-weight:700}.shopping-result small{color:#625a76}
 @media(max-width:450px){.shopping-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.shopping-category summary{gap:5px}.shopping-count{font-size:.68rem}.shopping-summary{gap:2px}.shopping-summary strong{font-size:.95rem}}
 .shopping-maximum{margin-top:18px!important;color:#4f3370}.shopping-plan{margin-top:14px;padding:14px;text-align:left;background:#fff;border-radius:12px}.shopping-plan summary{cursor:pointer;font-weight:700;color:#60417f}.shopping-plan ul{padding-left:20px;font-size:.85rem;line-height:1.7}.shopping-plan p{font-size:.85rem}
+
+/* Door 22: Santa's family */
+.family-carousel{margin-top:24px}
+.family-card{overflow:hidden;border:1px solid #e4d9c5;border-radius:18px;background:#fffaf1}
+.family-artwork{height:190px;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#e4f0e5,#c2d8ce);position:relative}
+.family-artwork::after{content:'✦  ·  ✧';position:absolute;top:24px;right:30px;color:#72978a;letter-spacing:8px}
+.family-artwork-group{display:flex;justify-content:center;gap:0}
+.family-artwork-group canvas{max-width:30%}
+.family-artwork canvas{width:144px;height:144px;image-rendering:pixelated;filter:drop-shadow(0 8px 0 #234b3b20)}
+.family-details{padding:23px 25px 26px}
+.family-role{color:#9b5949;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.modal-inner .family-details h3{font-size:27px;line-height:1.2;margin:7px 0 9px;color:#24443b}
+.modal-inner .family-details p{margin:0;line-height:1.6}
+.family-nav{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:16px;color:#687f73;font-size:13px;font-weight:700}
+.family-nav button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #c9d7cc;border-radius:50%;background:#fffaf1;color:#244b3d;font-size:22px;cursor:pointer}
+.family-nav button:hover{background:#dfebe1}
+.family-nav button:focus-visible{outline-color:#9b5949}
+@media(max-width:480px){.family-artwork{height:155px}.family-artwork canvas{width:120px;height:120px}.family-details{padding:19px}}
