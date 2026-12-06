@@ -1,4 +1,4 @@
-export const budget = 26000000;
+export const budget = 50000000;
 export const categories = [
   { en:'Creative', de:'Kreatives', emoji:'🎨', children:150000, gifts:[
     ['Crayons and coloring book','Stifte und Malbuch',5,45,'🖍️'], ['Sidewalk chalk','Straßenkreide',6,45,'🌈'], ['Origami kit','Origami-Set',8,50,'📄'], ['Watercolors','Wasserfarben',12,60,'🎨'], ['Modeling clay','Knete',15,65,''], ['Bracelet kit','Freundschaftsarmband-Set',18,65,'📿'], ['Craft box','Bastelkiste',25,70,'✂️'], ['Knitting kit','Strickset',30,70,'🧶'], ['Jewelry kit','Schmuckbastelset',40,75,'💎'], ['Drawing tablet','Zeichentablett',70,85,'✍️'], ['Instant camera','Sofortbildkamera',100,90,'📷'], ['Art workshop','Kunstworkshop',150,100,'🖼️']
@@ -100,6 +100,9 @@ export function renderSantaShopping(content, language) {
   const message = document.createElement('p');
   message.className = 'shopping-message';
   message.setAttribute('role', 'status');
+  const checkoutError = document.createElement('p');
+  checkoutError.className = 'shopping-message error';
+  checkoutError.setAttribute('role', 'alert');
   const result = document.createElement('div');
   result.className = 'shopping-result';
   result.hidden = true;
@@ -129,6 +132,7 @@ export function renderSantaShopping(content, language) {
       input.addEventListener('input', () => {
         quantities[giftIndex] = input.value === '' ? 0 : input.valueAsNumber;
         result.hidden = true;
+        checkoutError.textContent = '';
         update();
       });
       cards.append(card);
@@ -142,18 +146,23 @@ export function renderSantaShopping(content, language) {
     countLabels.forEach((label, i) => { label.textContent = `${format.format(state.counts[i])} / ${format.format(categories[i].children)}`; });
     message.textContent = state.valid ? (de ? 'Ein Geschenk pro Kind. Fehlende Geschenke zählen mit 0 %.' : 'One gift per child. Children without a gift count as 0%.') : (de ? 'Bitte prüfe Budget, ganze positive Mengen und die Anzahl der Kinder pro Kategorie.' : 'Check your budget, whole-number quantities, and the number of children in each category.');
     message.classList.toggle('error', !state.valid);
-    buy.disabled = !state.valid;
     return state;
   }
   buy.onclick = () => {
     const state = update();
-    if (!state.valid) return;
+    checkoutError.textContent = '';
+    if (!state.valid) {
+      checkoutError.textContent = state.cost > budget
+        ? (de ? 'Dein Budget ist negativ. Bitte entferne Geschenke, bis mindestens 0 € übrig sind.' : 'Your budget is negative. Please remove gifts until at least €0 remains.')
+        : (de ? 'Bitte prüfe die Mengen und die Anzahl der Kinder pro Kategorie.' : 'Please check the quantities and the number of children in each category.');
+      return;
+    }
     result.innerHTML = `<span>✨</span><strong>${format.format(Number(state.satisfaction.toFixed(2)))}%</strong><p>${de ? 'Zufriedenheit insgesamt' : 'overall satisfaction'}</p><small>${de ? 'Die Wichtel haben gerechnet: Jedes Kind zählt gleich viel, auch ohne Geschenk.' : 'The elves have done the maths: every child counts equally, including those without a gift.'}</small>`;
     const optimum = optimalShopping();
     if (optimum) {
       const maximum = document.createElement('p');
       maximum.className = 'shopping-maximum';
-      maximum.textContent = `${de ? 'Höchstmögliche Zufriedenheit' : 'Highest possible satisfaction'}: ${format.format(Number(optimum.satisfaction.toFixed(5)))}%`;
+      maximum.textContent = `${de ? 'Höchstmögliche Zufriedenheit' : 'Highest possible satisfaction'}: ${optimum.satisfaction.toLocaleString(de ? 'de-DE' : 'en-GB', { maximumFractionDigits: 5 })}%`;
       const plan = document.createElement('details');
       plan.className = 'shopping-plan';
       const heading = document.createElement('summary');
@@ -175,7 +184,7 @@ export function renderSantaShopping(content, language) {
     result.hidden = false;
     result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
-  game.append(summary, message, list, buy, result);
+  game.append(summary, message, list, buy, checkoutError, result);
   content.append(game);
   update();
 }

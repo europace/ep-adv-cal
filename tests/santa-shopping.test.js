@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { budget, calculateShopping, categories, optimalShopping } from '../public/js/santa-shopping.js';
+import { budget, calculateShopping, categories, optimalShopping, renderSantaShopping } from '../public/js/santa-shopping.js';
 import { days, germanDays } from '../public/js/days.js';
 
 test('door 23 has a translated catalog for one million children', () => {
@@ -37,14 +37,50 @@ test('optimal plan reaches the exact integer maximum', () => {
   assert.ok(plan);
   assert.equal(plan.valid, true);
   assert.equal(plan.covered, 1000000);
-  assert.equal(plan.cost, 25999995);
-  assert.equal(plan.satisfaction, 71.33333);
+  assert.equal(plan.cost, 50000000);
+  assert.equal(plan.satisfaction, 81.0625);
   assert.deepEqual(calculateShopping(plan.quantities), { cost: plan.cost, covered: plan.covered, counts: plan.counts, satisfaction: plan.satisfaction, valid: true });
-  // For every gift, 3 * points - 2 * price is bounded by its category maximum.
-  const bound = 2 * budget + categories.reduce((total, category) => total + category.children * Math.max(0, ...category.gifts.map(gift => 3 * gift[3] - 2 * gift[2])), 0);
+  // An independent upper bound uses a value of one satisfaction point per four euros.
+  const bound = budget + categories.reduce((total, category) => total + category.children * Math.max(0, ...category.gifts.map(gift => 4 * gift[3] - gift[2])), 0);
   const points = categories.flatMap(category => category.gifts).reduce((total, gift, i) => total + gift[3] * plan.quantities[i], 0);
-  assert.ok(3 * points <= bound);
+  assert.equal(4 * points, bound);
   // Every gift's points are divisible by five; the next possible score exceeds the bound.
   assert.ok(categories.every(category => category.gifts.every(gift => gift[3] % 5 === 0)));
-  assert.ok(3 * (points + 5) > bound);
+  assert.ok(4 * (points + 5) > bound);
+});
+
+
+test('checkout reports an overspent budget and accepts a zero balance', () => {
+  class Element {
+    constructor() { this.children = []; this.queries = {}; this.classList = { toggle() {} }; this.value = ''; }
+    append(...children) { this.children.push(...children); }
+    setAttribute() {}
+    querySelector(selector) { return this.queries[selector] ||= new Element(); }
+    addEventListener(type, callback) { this[type] = callback; }
+    scrollIntoView() {}
+  }
+  const originalDocument = globalThis.document;
+  globalThis.document = { createElement: () => new Element() };
+  try {
+    const content = new Element();
+    renderSantaShopping(content, 'en');
+    const [summary, , list, buy, error, result] = content.children[0].children;
+    const digitalCards = list.children[1].children[1].children;
+    const consoleInput = digitalCards[10].querySelector('input');
+    consoleInput.value = '150000';
+    consoleInput.valueAsNumber = 150000;
+    consoleInput.input();
+    assert.match(summary.innerHTML, /€-10,000,000/);
+    buy.onclick();
+    assert.match(error.textContent, /budget is negative/i);
+    assert.equal(result.hidden, true);
+    consoleInput.value = '125000';
+    consoleInput.valueAsNumber = 125000;
+    consoleInput.input();
+    assert.match(summary.innerHTML, /€0/);
+    assert.equal(error.textContent, '');
+    buy.onclick();
+    assert.equal(result.hidden, false);
+    assert.match(result.children[0].textContent, /81.0625%/);
+  } finally { globalThis.document = originalDocument; }
 });
