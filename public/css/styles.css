@@ -270,3 +270,47 @@ dialog.places-image-viewer{width:min(1200px,calc(100% - 24px));max-width:none;ma
 .places-image-viewer::backdrop{background:#101326ed}
 .places-image-back{display:block;margin:0 0 10px;padding:10px 16px;border:0;border-radius:10px;background:#fff;color:#292650;font-weight:700;cursor:pointer}
 .places-image-large{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 105px);margin:auto;object-fit:contain;border-radius:10px}
+/* Door 24: Santa's escape (GBA-style maze and Grinch battle) */
+dialog.santa-rpg-dialog{width:min(760px,calc(100% - 28px))}
+.santa-rpg-dialog .modal-inner{padding:26px 28px 30px}
+.santa-rpg [hidden]{display:none!important}
+.santa-rpg{display:grid;gap:12px}
+.srpg-screen{display:block;width:100%;max-width:720px;aspect-ratio:3/2;height:auto;margin:0 auto;border:6px solid #292650;border-radius:12px;background:#e6f1ff;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer;touch-action:manipulation;box-shadow:0 10px 30px #29265033}
+.srpg-screen:focus-visible{outline:3px solid #37346d;outline-offset:4px}
+.srpg-box{position:relative;min-height:88px;padding:14px 40px 14px 18px;border:3px solid #292650;border-radius:12px;background:#fff;cursor:pointer}
+.srpg-text{margin:0;color:#151c39;font-size:16px;font-weight:600;line-height:1.5}
+.srpg-marker{position:absolute;right:14px;bottom:8px;color:#7770b8;font-size:14px;animation:srpg-blink 1s steps(2,start) infinite}
+@keyframes srpg-blink{to{visibility:hidden}}
+/* Command menu is a 2x2 grid (FIGHT/BAG over FAMILY/RUN). Each button is at least 44px tall for touch. */
+.srpg-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.srpg-move{display:flex;align-items:center;gap:10px;min-width:0;min-height:44px;padding:8px 10px;border:2px solid #d8d3ed;border-radius:12px;background:#fff;color:#25254c;text-align:left;cursor:pointer}
+.srpg-move:not(:disabled):hover{border-color:#7770b8;background:#f1edfc}
+.srpg-move:disabled{opacity:.45;cursor:default}
+.srpg-move-sprite{flex:none;width:44px;height:44px;image-rendering:pixelated}
+.srpg-move-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.srpg-move strong{font-size:14px;overflow-wrap:anywhere}
+.srpg-move small{color:#625e80;font-size:12px;font-variant-numeric:tabular-nums}
+/* Battle menu: HP bar and KO state. */
+.srpg-hp{display:block;height:6px;margin-top:2px;border-radius:3px;background:#2b1d3a;overflow:hidden}
+.srpg-hp-fill{display:block;height:100%;border-radius:3px;background:#4ade80;transition:width .3s ease}
+.srpg-hp-fill.mid{background:#facc15}
+.srpg-hp-fill.low{background:#f87171}
+.srpg-move.srpg-ko:disabled{opacity:1;border-color:#8e1b25;background:#fbeaea}
+.srpg-ko .srpg-move-sprite{filter:grayscale(1);opacity:.6}
+.srpg-ko-badge{align-self:flex-start;padding:1px 6px;border-radius:6px;background:#8e1b25;color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em}
+.srpg-ending{text-align:center;padding:6px 0 2px}
+.srpg-ending h3{margin:0 0 10px;color:#151c39;font-size:clamp(22px,4vw,28px);line-height:1.2}
+.santa-rpg-dialog .srpg-ending p{margin:0 0 16px}
+.srpg-again{padding:12px 20px;border:0;border-radius:12px;background:#292650;color:#fff;font-weight:700;cursor:pointer}
+.srpg-again:hover{background:#454078}
+.srpg-help{margin:0;color:#625e80;font-size:12px;text-align:center;line-height:1.5}
+/* Mode cues: talking (text is showing) and moving (Santa can walk). Set on the game root by santa-rpg.js. */
+/* One active colour: whichever area Santa's input goes to (text box or game screen) shows it, the other has none. */
+.santa-rpg{--srpg-active:#7770b8}
+.santa-rpg.srpg-talking .srpg-box{border-color:var(--srpg-active);box-shadow:0 0 0 4px color-mix(in srgb,var(--srpg-active) 25%,transparent);animation:srpg-pulse 1.2s ease-in-out infinite}
+.santa-rpg.srpg-talking .srpg-marker{font-size:16px;color:var(--srpg-active)}
+.santa-rpg.srpg-moving .srpg-screen{border-color:var(--srpg-active);box-shadow:0 0 0 4px color-mix(in srgb,var(--srpg-active) 25%,transparent)}
+@keyframes srpg-pulse{50%{box-shadow:0 0 0 8px transparent}}
+@media(prefers-reduced-motion:reduce){.santa-rpg.srpg-talking .srpg-box{animation:none}}
+@media(max-width:480px){.santa-rpg-dialog .modal-inner{padding:20px 16px 24px}.srpg-text{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.srpg-marker{animation:none}}

@@ -9,6 +9,7 @@ import { renderOddOneOut } from './odd-one-out.js';
 import { renderGingerbread } from './gingerbread.js?v=2';
 import { renderSantaJourney } from './santa-journey.js?v=6';
 import { renderChristmasPlaces } from './christmas-places.js?v=7';
+import { renderSantaRpg } from './santa-rpg.js?v=12';
 
 let language='de';
 let youtubeApi;
@@ -33,13 +34,13 @@ doorSound.volume=.5;
 function playDoorSound(){doorSound.currentTime=0;doorSound.play().catch(()=>{})}
 function renderDoors(){const date=berlinDate();const christmasWeekday=new Date(Date.UTC(Number(date.year),11,25)).getUTCDay();const lastAdvent=25-(christmasWeekday||7);grid.replaceChildren();for(let n=1;n<=24;n++){const unlocked=allDoorsUnlocked||(Number(date.month)===12&&n<=Number(date.day));const advent=(n<=lastAdvent&&(lastAdvent-n)%7===0)?4-(lastAdvent-n)/7:0;const b=document.createElement('button');b.className='door';b.type='button';b.setAttribute('aria-label',`${copy[language].day} ${n}, ${unlocked?copy[language].openLabel:copy[language].lockedLabel}${advent?`, ${advent}. Advent`:''}`);b.innerHTML=`<span class="door-icon${advent?' advent-icon'+(unlocked?' is-lit':''):''}" aria-hidden="true">${advent?'<span class="advent-candle"></span>'.repeat(advent):decorations[n-1]}</span><span class="number">${n}</span><small>${unlocked?copy[language].open:(language==='de'?'BALD':'SOON')}</small>`;b.addEventListener('click',()=>{if(openingDoor)return;openingDoor=true;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;if(unlocked)playDoorSound();if(!reducedMotion){b.classList.add('opening');if(!unlocked)b.classList.add('opening-closed');slot.classList.add('is-opening')}setTimeout(()=>{openingDoor=false;b.classList.remove('opening','opening-closed');slot.classList.remove('is-opening');if(b.isConnected){if(unlocked)openDay(n);else showWaiting(n)}},reducedMotion?250:1250)});const slot=document.createElement('div');slot.className='door-slot'+(revealedDoors.has(n)?'':' awaiting');slot.append(b);grid.append(slot)}}
 function showWaiting(n){
- dialog.classList.remove('hunt-dialog', 'movies-dialog');content.replaceChildren();
+ dialog.classList.remove('hunt-dialog', 'movies-dialog', 'santa-rpg-dialog');content.replaceChildren();
  const title=document.createElement('h2');title.id='modal-title';title.textContent=language==='de'?'Noch ein bisschen Geduld!':'Just a little longer!';
  const message=document.createElement('p');message.textContent=language==='de'?'Dieses Türchen ist noch nicht bereit. Schau bald wieder vorbei – die Überraschung wartet schon auf dich!':'This door isn’t ready yet. Please check back soon – a surprise is waiting for you!';
  content.append(title,message);dialog.showModal();
 }
 // Content is authored by the calendar team; don't paste untrusted HTML here.
-function openDay(n){const t=copy[language];dialog.classList.toggle('hunt-dialog',days[n]?.type==='hunt');dialog.classList.toggle('movies-dialog',['movies','songs'].includes(days[n]?.type));if(['movies','songs'].includes(days[n]?.type))dialog.querySelector('.modal-inner').scrollTop=0;const d=translatedDay(n)||{...placeholder,title:t.placeholder,text:t.placeholderText};content.replaceChildren();const title=document.createElement('h2');title.id='modal-title';title.textContent=d.title;const text=document.createElement('p');text.textContent=d.text||'';content.append(title);if(d.text)content.append(text);if(d.gif){const image=document.createElement('img');image.className='welcome-gif';image.src=d.gif;image.alt=t.gifAlt;content.append(image)}
+function openDay(n){const t=copy[language];dialog.classList.toggle('hunt-dialog',days[n]?.type==='hunt');dialog.classList.toggle('movies-dialog',['movies','songs'].includes(days[n]?.type));dialog.classList.toggle('santa-rpg-dialog',days[n]?.type==='santa-rpg');if(['movies','songs'].includes(days[n]?.type))dialog.querySelector('.modal-inner').scrollTop=0;const d=translatedDay(n)||{...placeholder,title:t.placeholder,text:t.placeholderText};content.replaceChildren();const title=document.createElement('h2');title.id='modal-title';title.textContent=d.title;const text=document.createElement('p');text.textContent=d.text||'';content.append(title);if(d.text)content.append(text);if(d.gif){const image=document.createElement('img');image.className='welcome-gif';image.src=d.gif;image.alt=t.gifAlt;content.append(image)}
 // Each logo: [x %, y %, size px, rotation degrees, opacity 0–1]. Rotation and opacity are optional.
 if(d.type==='hunt'){
  const sceneImage='assets/images/hunt-scene.jpg';
@@ -65,6 +66,7 @@ if(d.type==='songs'){const songLanguage=language;import('./songs.js?v=12').then(
 if(d.type==='odd-one-out')renderOddOneOut(content,language);
 if(d.type==='gingerbread')renderGingerbread(content,language,text);
 if(d.type==='christmas-tree')renderChristmasTree(content,language);
+if(d.type==='santa-rpg')renderSantaRpg(content,language);
 if(d.type==='north-pole'){
  const video=document.createElement('iframe');video.className='record-video';video.title=d.title;video.src='https://www.youtube.com/embed/KIc_EKADsOI?autoplay=1&mute=1&playsinline=1&enablejsapi=1';video.allow='autoplay; encrypted-media; picture-in-picture';video.allowFullscreen=true;
  const link=document.createElement('a');link.href='https://www.youtube.com/watch?v=KIc_EKADsOI';link.target='_blank';link.rel='noopener noreferrer';link.textContent=language==='de'?'Livestream und Chat auf YouTube öffnen ↗':'Open the livestream and chat on YouTube ↗';content.append(video,link);
