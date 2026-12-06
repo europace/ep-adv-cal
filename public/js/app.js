@@ -1,4 +1,4 @@
-import { days, germanDays, placeholder } from './days.js?v=13';
+import { days, germanDays, placeholder } from './days.js?v=14';
 import { renderChristmasTree } from './christmas-tree.js?v=14';
 import { copy } from './strings.js';
 import { renderStockings } from './stockings.js';
@@ -9,7 +9,7 @@ import { renderOddOneOut } from './odd-one-out.js';
 import { renderGingerbread } from './gingerbread.js?v=2';
 import { renderSantaJourney } from './santa-journey.js?v=6';
 import { renderChristmasPlaces } from './christmas-places.js?v=7';
-import { renderSantaShopping } from './santa-shopping.js?v=3';
+import { renderSantaShopping } from './santa-shopping.js?v=4';
 import { renderSantaRpg } from './santa-rpg.js?v=12';
 
 let language='de';
