@@ -1,4 +1,4 @@
-import { days, germanDays, placeholder } from './days.js?v=11';
+import { days, germanDays, placeholder } from './days.js?v=12';
 import { renderChristmasTree } from './christmas-tree.js?v=14';
 import { copy } from './strings.js';
 import { renderStockings } from './stockings.js';
@@ -9,6 +9,7 @@ import { renderOddOneOut } from './odd-one-out.js';
 import { renderGingerbread } from './gingerbread.js?v=2';
 import { renderSantaJourney } from './santa-journey.js?v=6';
 import { renderChristmasPlaces } from './christmas-places.js?v=7';
+import { renderSantaShopping } from './santa-shopping.js';
 import { renderSantaRpg } from './santa-rpg.js?v=12';
 
 let language='de';
@@ -67,6 +68,7 @@ if(d.type==='odd-one-out')renderOddOneOut(content,language);
 if(d.type==='gingerbread')renderGingerbread(content,language,text);
 if(d.type==='christmas-tree')renderChristmasTree(content,language);
 if(d.type==='santa-rpg')renderSantaRpg(content,language);
+if(d.type==='santa-shopping')renderSantaShopping(content,language);
 if(d.type==='north-pole'){
  const video=document.createElement('iframe');video.className='record-video';video.title=d.title;video.src='https://www.youtube.com/embed/KIc_EKADsOI?autoplay=1&mute=1&playsinline=1&enablejsapi=1';video.allow='autoplay; encrypted-media; picture-in-picture';video.allowFullscreen=true;
  const link=document.createElement('a');link.href='https://www.youtube.com/watch?v=KIc_EKADsOI';link.target='_blank';link.rel='noopener noreferrer';link.textContent=language==='de'?'Livestream und Chat auf YouTube öffnen ↗':'Open the livestream and chat on YouTube ↗';content.append(video,link);
