@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { budget, calculateShopping, categories } from '../public/js/santa-shopping.js';
+import { budget, calculateShopping, categories, optimalShopping } from '../public/js/santa-shopping.js';
 import { days, germanDays } from '../public/js/days.js';
 
 test('door 23 has a translated catalog for one million children', () => {
@@ -29,4 +29,22 @@ test('shopping scores every child and enforces the budget and category limits', 
   assert.equal(calculateShopping(quantities).valid, false);
   quantities[23] = 1.5;
   assert.equal(calculateShopping(quantities).valid, false);
+});
+
+// A separate dual bound proves no allocation can score above the returned plan.
+test('optimal plan reaches the exact integer maximum', () => {
+  const plan = optimalShopping();
+  assert.ok(plan);
+  assert.equal(plan.valid, true);
+  assert.equal(plan.covered, 1000000);
+  assert.equal(plan.cost, 25999995);
+  assert.equal(plan.satisfaction, 71.33333);
+  assert.deepEqual(calculateShopping(plan.quantities), { cost: plan.cost, covered: plan.covered, counts: plan.counts, satisfaction: plan.satisfaction, valid: true });
+  // For every gift, 3 * points - 2 * price is bounded by its category maximum.
+  const bound = 2 * budget + categories.reduce((total, category) => total + category.children * Math.max(0, ...category.gifts.map(gift => 3 * gift[3] - 2 * gift[2])), 0);
+  const points = categories.flatMap(category => category.gifts).reduce((total, gift, i) => total + gift[3] * plan.quantities[i], 0);
+  assert.ok(3 * points <= bound);
+  // Every gift's points are divisible by five; the next possible score exceeds the bound.
+  assert.ok(categories.every(category => category.gifts.every(gift => gift[3] % 5 === 0)));
+  assert.ok(3 * (points + 5) > bound);
 });
