@@ -333,6 +333,8 @@ dialog.santa-rpg-dialog{width:min(760px,calc(100% - 28px))}
 .family-artwork::after{content:'✦  ·  ✧';position:absolute;top:24px;right:30px;color:#72978a;letter-spacing:8px}
 .family-artwork-group{display:flex;justify-content:center;gap:0}
 .family-artwork-group canvas{max-width:30%}
+.family-artwork-reindeer{display:grid;grid-template-columns:repeat(5, 1fr);align-content:center;justify-items:center;gap:2px;padding:12px 20px}
+.family-artwork.family-artwork-reindeer canvas{width:52px;height:52px;max-width:100%}
 .family-artwork canvas{width:144px;height:144px;image-rendering:pixelated;filter:drop-shadow(0 8px 0 #234b3b20)}
 .family-details{padding:23px 25px 26px}
 .family-role{color:#9b5949;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
