@@ -30,3 +30,12 @@ test('generic year-round treats are not presented as Christmas traditions', () =
   for (const name of removed) assert.ok(!names.includes(name), name);
   assert.equal(moreSnacks.Japan.length, 0);
 });
+
+test('examples of imported Christmas treats are not assigned to another country of origin', () => {
+  const names = country => [snacks.find(snack => snack[2] === country)[3], ...moreSnacks[country].map(snack => snack[0])];
+  assert.ok(!names('United Kingdom').includes('Yule log'));
+  assert.ok(!names('Belgium').includes('Kerststronk'));
+  assert.ok(!names('Ireland').includes('Mince pies'));
+  assert.ok(!names('Brazil').includes('Panetone'));
+  assert.deepEqual(names('Brazil'), ['Pavê']);
+});
