@@ -1,5 +1,6 @@
 // Edit this list to add your own days. Images can be relative paths, e.g. images/pet.jpg.
 export const days = {
+  21: {type:'snack-tour', icon:'🍬', title:'A sweet world tour', text:'Discover sweets from around the world.'},
   13: {type:'christmas-places', icon:'🌍', title:'Where in the world?', text:'Seven Christmas places are waiting to be found. Pick a spot on the map and see how close your guess is.'},
   9: {type:'santa-journey', icon:'✉️', title:'How to reach Santa', text:'From letters to a face-to-face hello, discover ways to reach Santa — and track his journey on Christmas Eve.', entries:[
     {name:'A letter to Himmelpfort', place:'GERMANY', text:'Write to the Weihnachtsmann in Himmelpfort, where his helpers answer Christmas wishes.', address:'An den Weihnachtsmann\nWeihnachtspostfiliale\n16798 Himmelpfort\nGermany', image:'assets/images/day-09-himmelpfort.svg', alt:'Illustration of a snowy post office and a yellow mailbox.', link:'https://www.deutschepost.de/de/w/weihnachtspost/weihnachtsmann-christkind/himmelpfort.html'},
@@ -42,6 +43,7 @@ export const days = {
 };
 // Keep the English days above and add their German translations here.
 export const germanDays = {
+  21: {title:'Süße Weltreise', text:'Entdecke Süßes aus aller Welt.'},
   13: {title:'Wo auf der Welt?', text:'Sieben weihnachtliche Orte warten darauf, entdeckt zu werden. Setze einen Punkt auf der Karte und finde heraus, wie nah dein Tipp liegt.'},
   9: {title:'So erreichst du den Weihnachtsmann', text:'Vom Brief bis zum persönlichen Hallo: Entdecke Wege, den Weihnachtsmann zu erreichen – und verfolge seine Reise an Heiligabend.', entries:[
     {name:'Ein Brief nach Himmelpfort', place:'DEUTSCHLAND', text:'Schreibe dem Weihnachtsmann nach Himmelpfort, wo seine Helferinnen und Helfer die Weihnachtswünsche beantworten.', alt:'Illustration eines verschneiten Postamts mit gelbem Briefkasten.'},

@@ -345,3 +345,33 @@ dialog.santa-rpg-dialog{width:min(760px,calc(100% - 28px))}
 .family-nav button:hover{background:#dfebe1}
 .family-nav button:focus-visible{outline-color:#9b5949}
 @media(max-width:480px){.family-artwork{height:155px}.family-artwork canvas{width:120px;height:120px}.family-details{padding:19px}}
+
+/* Door 21: the sweet world tour */
+.snack-controls[hidden]{display:none}.snack-back{border:1px solid #f7d4aa;border-radius:999px;background:#5d2c32;color:#fff6e8;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}.snack-back:hover{background:#85424b}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#721e3cd9,#b54860c4),repeating-linear-gradient(135deg,#ffe1e425 0 16px,#b81e3925 16px 32px),url('../assets/images/snack-tour-cookies.jpg') center/cover no-repeat;opacity:0;transition:opacity 1.5s ease}
+.snack-background .sky::after{opacity:1}.snow{transition:opacity 1.5s ease}.snack-background .snow{opacity:.35}.snack-background .intro h1{text-shadow:0 3px 15px #3a1518}
+@media(prefers-reduced-motion:reduce){.sky::after,.snow{transition:none}}
+.snack-mode .door-slot .snack-door{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;overflow:hidden;border:5px solid #82451f;border-radius:22px;background:linear-gradient(145deg,#d58e48,#ad632d);box-shadow:inset 0 0 0 4px #f2c891,0 8px 0 #542b20,0 12px 18px #35181970;color:#fff8e8;text-shadow:0 1px 2px #5a2d19;padding:17px 8px 12px}.snack-mode .snack-door::before{inset:9px;border:2px dashed #fff1d0aa;border-radius:15px;box-shadow:none}.snack-mode .snack-door::after{display:none}.snack-door:hover{filter:brightness(1.12);transform:translateY(-3px)}.snack-icing,.snack-flag,.snack-country,.snack-icon{position:relative}.snack-icing{color:#fff3db;font-size:13px;letter-spacing:4px}.snack-flag{font-size:2.3rem;line-height:1.1}.snack-country{font-weight:800;font-size:clamp(.7rem,1.5vw,.9rem);line-height:1.15}.snack-icon{font-size:1.25rem}.snack-detail-art{display:grid;place-items:center;height:180px;margin:20px 0;border-radius:18px;background:radial-gradient(circle,#fff5dc,#f0c69b);font-size:6rem}.modal-inner .snack-detail-art+h3{margin:0 0 8px;font-size:1.6rem;color:#5d3028}
+/* Each slot hides a little dark shaft behind the two doors. */
+.snack-mode .door-slot:hover{background:transparent}
+.snack-swap{position:relative;perspective:500px}
+.snack-swap::before{content:"";position:absolute;inset:16%;border-radius:14px;background:radial-gradient(ellipse,#060207 15%,#1b0b12 65%,#6f342d 100%);animation:snack-hole-close .01s step-end both;animation-delay:calc(var(--delay) + .65s)}
+@keyframes snack-hole-close{to{opacity:0}}
+.snack-swap .door:first-child{position:absolute;inset:0;z-index:2;animation:snack-sink .85s ease-in both;animation-delay:var(--delay)}
+.snack-mode .snack-swap .snack-door{position:relative;z-index:1;animation:snack-emerge .75s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:calc(var(--delay) + .65s)}
+@keyframes snack-sink{0%,20%{transform:translate(0) rotate(0);opacity:1}5%{transform:translate(-5px,1px) rotate(-2deg)}10%{transform:translate(5px,-1px) rotate(2deg)}15%{transform:translate(-4px,1px) rotate(-1deg)}55%{opacity:1;transform:translateY(13%) scale(.65) rotateX(-18deg)}100%{opacity:0;transform:translateY(32%) scale(.05) rotateX(-45deg)}}
+@keyframes snack-emerge{0%{opacity:0;transform:translateY(30%) scale(.05) rotateX(45deg)}25%{opacity:1}75%{transform:translateY(-3%) scale(1.04)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.snack-door:hover{transform:none}}
+
+.snack-detail-art img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+
+/* The title shrinks into the new heading after the scene changes. */
+.intro h1.title-morph-out{animation:title-morph-out .3s ease-in forwards}.intro h1.title-morph-in{animation:title-morph-in .4s ease-out both}
+@keyframes title-morph-out{to{opacity:0;transform:translateY(-12px) scale(.9);filter:blur(4px)}}
+@keyframes title-morph-in{from{opacity:0;transform:translateY(12px) scale(.9);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.intro h1.title-morph-out,.intro h1.title-morph-in{animation:none}}
+
+/* Keep the same door dimensions before, during and after the swap. */
+.grid{grid-auto-rows:160px}
+@media(max-width:650px){.grid{grid-auto-rows:135px}}
+.snack-treat{margin-top:12px;padding:16px 18px;border:1px solid #ead2bd;border-radius:14px;background:#fffaf3}.modal-inner .snack-treat h3{margin:0 0 4px;color:#683b30;font-size:1.1rem}.modal-inner .snack-treat p{margin:0}.snack-treat img{display:block;width:auto;height:auto;max-width:100%;max-height:min(44vh,420px);object-fit:contain;border-radius:10px;margin:0 auto 12px}

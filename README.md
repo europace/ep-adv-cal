@@ -29,3 +29,9 @@ Checks that every day has a German translation, that every referenced asset exis
 
 Background image: [Pixabay](https://pixabay.com/illustrations/ai-generated-ice-skating-skating-9273667/).
 Door sound: [qubodup, Door Open, Door Close Set](https://lpc.opengameart.org/content/door-open-door-close-set) (CC0).
+
+Snack tour background: [Christmas cookies](https://commons.wikimedia.org/wiki/File:Christmas-cookies-553457_(24326015945).jpg) by www.Pixel.la Free Stock Photos, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+Country associations in the sweet tour celebrate local favourites; some sweets have shared histories.
+
+Sweet tour pop: [Cute Pop Sound Effects](https://www.youtube.com/watch?v=QvghQOO3K-I), audio linked by SOUNDFX FREE; the video credits unspecified owners and describes it as for entertainment purposes.
