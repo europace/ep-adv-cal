@@ -118,8 +118,9 @@ function startSnackTour(){
  document.querySelector('.intro h1').textContent=language==='de'?'Süße Weltreise':'A sweet world tour';
  grid.setAttribute('aria-label',language==='de'?'Süßigkeiten aus aller Welt':'Sweets from around the world');
  grid.inert=true;document.querySelector('#language').disabled=true;
- const finish=()=>{grid.inert=false;document.querySelector('#language').disabled=false;document.querySelector('.snack-controls').hidden=false;transitioning=false;renderLanguage();grid.children[0]?.children[0]?.focus()};
- if(reduced){finish();return}
+ const controls=document.querySelector('.snack-controls');updateSnackControls();controls.hidden=false;
+ const finish=()=>{for(const slot of grid.children){slot.firstElementChild.remove();slot.classList.remove('snack-swap');slot.classList.add('snack-slot')}grid.inert=false;document.querySelector('#language').disabled=false;transitioning=false;grid.children[0]?.children[0]?.focus()};
+ if(reduced){renderSnackDoors();grid.inert=false;document.querySelector('#language').disabled=false;transitioning=false;grid.children[0]?.children[0]?.focus();return}
  const slots=Array.from(grid.children);shuffledDoorIndexes(slots.length).forEach((index,step)=>{const slot=slots[index];slot.classList.remove('awaiting');slot.classList.add('snack-swap');slot.style.setProperty('--delay',`${step*100}ms`);slot.append(createSnackDoor(snacks[index]))});
  setTimeout(finish,(slots.length-1)*100+1400);
 }
