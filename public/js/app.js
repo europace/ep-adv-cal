@@ -1,4 +1,4 @@
-import { snacks, moreSnacks, shuffledDoorIndexes } from './snack-tour.js?v=5';
+import { snacks, moreSnacks, shuffledDoorIndexes } from './snack-tour.js?v=6';
 import { days, germanDays, placeholder } from './days.js?v=18';
 import { renderChristmasTree } from './christmas-tree.js?v=14';
 import { copy } from './strings.js';

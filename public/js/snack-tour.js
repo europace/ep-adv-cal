@@ -22,7 +22,7 @@ export const snacks = [
  ['🇺🇸','USA','United States','Peppermint bark','🍫','Knackige Schokolade mit Pfefferminzstückchen – ein beliebter amerikanischer Weihnachtssnack.','Snappy chocolate topped with crunchy peppermint pieces, a popular American Christmas treat.'],
  ['🇲🇽','Mexiko','Mexico','Buñuelos','🍩','Knusprig frittierte Teigscheiben mit Zimt und Zucker.','Crisp fried dough sprinkled generously with cinnamon sugar.'],
  ['🇧🇷','Brasilien','Brazil','Pavê','🍰','Brasilianisches Schichtdessert mit Keksen und Creme, ein beliebter Nachtisch zu Weihnachten.','A Brazilian layered dessert of biscuits and cream, popular at Christmas.'],
- ['🇯🇵','Japan','Japan','Christmas cake','🍰','Luftiger Biskuit mit Sahne und leuchtend roten Erdbeeren.','Fluffy sponge cake layered with cream and bright strawberries.'],
+ ['🇨🇴','Kolumbien','Colombia','Natilla colombiana','🍮','Cremiger, schnittfester Milchpudding mit Zimt – ein Klassiker bei kolumbianischen Weihnachtsfeiern.','A creamy, sliceable cinnamon milk pudding, shared at Colombian Christmas celebrations.'],
  ['🇵🇭','Philippinen','Philippines','Bibingka','🥥','Warmer Reiskuchen, oft mit Butter und Kokosnuss serviert.','Warm rice cake often served with butter and coconut.']
 ];
 
@@ -56,6 +56,6 @@ export const moreSnacks = {
  'United States':[],
  Mexico:[['Colación','Bunte Zuckermandeln und kleine Süßigkeiten, die bei Posadas geteilt werden.','Colourful sugar-coated almonds and sweets shared at Christmas posadas.']],
  Brazil:[],
- Japan:[],
+ Colombia:[['Buñuelos colombianos','Goldbraun frittierte Käsebällchen, traditionell zusammen mit Natilla zur Weihnachtszeit serviert.','Golden fried cheese balls, traditionally served with natilla during the Christmas season.']],
  Philippines:[['Puto bumbong','Violetter Klebreis mit Butter, Kokos und Zucker, warm serviert.','Purple sticky rice served warm with butter, coconut and sugar.']]
 };
