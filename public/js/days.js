@@ -1,5 +1,6 @@
 // Edit this list to add your own days. Images can be relative paths, e.g. images/pet.jpg.
 export const days = {
+  19: {type:'gift-deck', icon:'🎁', title:'The gifts money can’t buy', text:'When we need a gift, it’s easy to search online for something popular and have it delivered. But the gifts we remember most aren’t always the ones with a price tag. Sometimes the real gift is someone’s time, attention, effort or understanding. What is the best gift you can give that money can’t buy?'},
   21: {type:'snack-tour', icon:'🍬', title:'A sweet world tour', text:'Discover sweets from around the world.'},
   13: {type:'christmas-places', icon:'🌍', title:'Where in the world?', text:'Seven Christmas places are waiting to be found. Pick a spot on the map and see how close your guess is.'},
   9: {type:'santa-journey', icon:'✉️', title:'How to reach Santa', text:'From letters to a face-to-face hello, discover ways to reach Santa — and track his journey on Christmas Eve.', entries:[
@@ -43,6 +44,7 @@ export const days = {
 };
 // Keep the English days above and add their German translations here.
 export const germanDays = {
+  19: {title:'Geschenke, die man nicht kaufen kann', text:'Wenn wir ein Geschenk suchen, ist es leicht, online etwas Beliebtes zu bestellen. Doch die Geschenke, an die wir uns am liebsten erinnern, haben nicht immer ein Preisschild. Manchmal sind Zeit, Aufmerksamkeit, Mühe oder Verständnis das eigentliche Geschenk. Was ist das schönste Geschenk, das man nicht kaufen kann?'},
   21: {title:'Süße Weltreise', text:'Entdecke Süßes aus aller Welt.'},
   13: {title:'Wo auf der Welt?', text:'Sieben weihnachtliche Orte warten darauf, entdeckt zu werden. Setze einen Punkt auf der Karte und finde heraus, wie nah dein Tipp liegt.'},
   9: {title:'So erreichst du den Weihnachtsmann', text:'Vom Brief bis zum persönlichen Hallo: Entdecke Wege, den Weihnachtsmann zu erreichen – und verfolge seine Reise an Heiligabend.', entries:[

@@ -375,3 +375,35 @@ dialog.santa-rpg-dialog{width:min(760px,calc(100% - 28px))}
 .grid{grid-auto-rows:160px}
 @media(max-width:650px){.grid{grid-auto-rows:135px}}
 .snack-treat{margin-top:12px;padding:16px 18px;border:1px solid #ead2bd;border-radius:14px;background:#fffaf3}.modal-inner .snack-treat h3{margin:0 0 4px;color:#683b30;font-size:1.1rem}.modal-inner .snack-treat p{margin:0}.snack-treat img{display:block;width:auto;height:auto;max-width:100%;max-height:min(44vh,420px);object-fit:contain;border-radius:10px;margin:0 auto 12px}
+.gift-deck{margin:24px auto 0;text-align:center}
+.gift-stack{position:relative;display:grid;width:min(calc(100% - 48px),370px);min-height:340px;margin:20px auto 0;perspective:1200px}
+.gift-layer,.gift-deck-card{border:1px solid #d7b78b;border-radius:16px;box-shadow:0 4px 0 #d6b995,0 10px 18px #48334c24}
+.gift-layer{position:absolute;inset:0;background:#fff8e9;pointer-events:none}
+.gift-layer-1{transform:translate(2px,4px) rotate(.5deg)}
+.gift-layer-2{transform:translate(-3px,7px) rotate(-.7deg);background:#f7e5cf}
+.gift-layer-3{transform:translate(4px,10px) rotate(.8deg);background:#fff4db}
+.gift-layer-4{transform:translate(-4px,13px) rotate(-1deg);background:#ead6bf}
+.gift-deck-card{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:100%;min-width:0;min-height:340px;padding:28px 24px;background:radial-gradient(circle at 50% 0,#fffefa,#fff1d9);color:#292241;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.gift-deck-card:hover{transform:translateY(-4px);box-shadow:0 7px 0 #d6b995,0 15px 24px #48334c30}
+.gift-deck-card:focus-visible,.gift-nav button:focus-visible,.gift-end button:focus-visible{outline:3px solid #805091;outline-offset:4px}
+.gift-icon{font-size:48px;line-height:1}.gift-deck-card strong{font-family:Georgia,serif;font-size:clamp(23px,5vw,30px);line-height:1.15;overflow-wrap:anywhere}.gift-description{font-size:15px;line-height:1.5;max-width:28ch;overflow-wrap:anywhere}
+.gift-moving{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;transform-origin:center;animation:gift-turn 1.1s linear both;will-change:transform}
+.gift-moving .gift-face-front,.gift-face-back{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.gift-face-back{box-sizing:border-box;border:1px solid #aa7f64;border-radius:16px;background:repeating-linear-gradient(45deg,#96555b 0 2px,#a76166 2px 12px);box-shadow:0 4px 0 #d6b995,0 12px 20px #48334c24;transform:rotateY(180deg)}
+.gift-face-back::after{content:'✦';position:absolute;inset:12px;display:grid;place-items:center;border:1px solid #e9c7a4;border-radius:9px;color:#f8dfbd;font-size:48px}
+.gift-backward{animation-direction:reverse}
+@keyframes gift-turn{
+  0%{z-index:3;transform:translate(0,0) rotate(0) rotateY(0) scale(1)}
+  15%{z-index:3;transform:translate(8%,-5px) rotate(1deg) rotateY(-13deg) scale(1)}
+  30%{z-index:3;transform:translate(26%,-13px) rotate(3deg) rotateY(-41deg) scale(1)}
+  45%{z-index:3;transform:translate(52%,-18px) rotate(5deg) rotateY(-78deg) scale(.99)}
+  49.9%{z-index:3;transform:translate(55%,-18px) rotate(5deg) rotateY(-90deg) scale(.99)}
+  50%{z-index:0;transform:translate(55%,-18px) rotate(5deg) rotateY(-90deg) scale(.99)}
+  55%{z-index:0;transform:translate(52%,-16px) rotate(5deg) rotateY(-102deg) scale(.99)}
+  70%{z-index:0;transform:translate(32%,-6px) rotate(3deg) rotateY(-139deg) scale(.985)}
+  85%{z-index:0;transform:translate(12%,6px) rotate(1deg) rotateY(-167deg) scale(.98)}
+  100%{z-index:0;transform:translate(3px,10px) rotate(0) rotateY(-180deg) scale(.98)}
+}
+.gift-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:28px}.modal-inner .gift-count{margin:0;min-width:52px;font-size:13px;font-weight:700;letter-spacing:.1em;color:#77708a}.gift-nav button,.gift-end button{border:0;border-radius:999px;padding:10px 16px;background:#8a4553;color:white;font:700 14px system-ui;cursor:pointer}.gift-nav button:disabled{opacity:.4;cursor:default}.gift-end{min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:#292241;font-family:Georgia,serif;font-size:24px}
+.modal-inner .gift-end p{margin:0;font:16px/1.5 system-ui}
+@media(prefers-reduced-motion:reduce){.gift-deck-card{transition:none}.gift-moving{animation:none}}
