@@ -17,7 +17,7 @@ export const days = {
   11: {type:'songs', icon:'🎵', title:'The Christmas song top 10', text:'Can you name the ten most-streamed Christmas songs on Spotify? Guess a title to hear a preview!'},
   10: {type:'odd-one-out', icon:'🎄', title:'Spot the odd one out', text:'Find the emoji that appears only once in each of ten levels as fast as you can!'},
   5: {type:'record', icon:'🎵', title:'A little Christmas music', text:'Let the record spin and settle in for a festive moment.'},
-  18: {type:'movies', icon:'🎬', title:'The Christmas movie top 10', text:'Can you name the ten biggest Christmas movies at the worldwide box office? Guess in English or German.'},
+  17: {type:'movies', icon:'🎬', title:'The Christmas movie top 10', text:'Can you name the ten biggest Christmas movies at the worldwide box office? Guess in English or German.'},
   1: {type:'fortune', icon:'🍪', title:'A little fortune for you', text:'A little cookie, a big surprise: what does it have in store for you?'},
   2: {type:'poll', icon:'🤔', title:'The Great Debate', rounds:[
     {question:'Is pineapple on pizza good?', choices:['Yes','No'], votes:13618367, percentages:[35,65], verdict:'Pineapple on pizza is not good.'},
@@ -59,7 +59,7 @@ export const germanDays = {
   11: {title:'Die Weihnachtslieder-Top 10', text:'Kennst du die zehn meistgestreamten Weihnachtslieder auf Spotify? Rate einen Titel und höre eine Hörprobe!'},
   10: {title:'Finde das andere Emoji', text:'Finde in zehn Leveln so schnell du kannst das Emoji, das nur einmal vorkommt!'},
   5: {title:'Ein bisschen Weihnachtsmusik', text:'Lass die Platte drehen und genieße einen weihnachtlichen Moment.'},
-  18: {title:'Die Weihnachtsfilm-Top 10', text:'Kennst du die zehn erfolgreichsten Weihnachtsfilme nach weltweiten Kinoeinnahmen? Rate auf Deutsch oder Englisch.'},
+  17: {title:'Die Weihnachtsfilm-Top 10', text:'Kennst du die zehn erfolgreichsten Weihnachtsfilme nach weltweiten Kinoeinnahmen? Rate auf Deutsch oder Englisch.'},
   1: {title:'Ein kleiner Glückskeks für dich',text:'Ein kleiner Keks, eine große Überraschung: Was hält er für dich bereit?'},
   2: {title:'Die große Debatte', rounds:[
     {question:'Ist Ananas auf Pizza lecker?', choices:['Ja','Nein'], verdict:'Ananas auf Pizza ist nicht lecker.'},
