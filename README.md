@@ -29,3 +29,7 @@ Checks that every day has a German translation, that every referenced asset exis
 
 Background image: [Pixabay](https://pixabay.com/illustrations/ai-generated-ice-skating-skating-9273667/).
 Door sound: [qubodup, Door Open, Door Close Set](https://lpc.opengameart.org/content/door-open-door-close-set) (CC0).
+
+Snack tour background: [Christmas cookies](https://commons.wikimedia.org/wiki/File:Christmas-cookies-553457_(24326015945).jpg) by www.Pixel.la Free Stock Photos, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+Snack tour gingerbread photo: [Gingerbread men cookies](https://commons.wikimedia.org/wiki/File:Gingerbread_men_cookies.jpg) by Montgummery, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

@@ -345,3 +345,14 @@ dialog.santa-rpg-dialog{width:min(760px,calc(100% - 28px))}
 .family-nav button:hover{background:#dfebe1}
 .family-nav button:focus-visible{outline-color:#9b5949}
 @media(max-width:480px){.family-artwork{height:155px}.family-artwork canvas{width:120px;height:120px}.family-details{padding:19px}}
+
+/* Door 21: the sweet world tour */
+.snack-controls{text-align:center;margin:-8px auto 24px;color:#fff3e2}.snack-controls[hidden]{display:none}.snack-controls p{margin:0 0 12px}.snack-back{border:1px solid #f7d4aa;border-radius:999px;background:#5d2c32;color:#fff6e8;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}.snack-back:hover{background:#85424b}
+body.snack-mode{background:#612d38}.snack-mode .sky{background:linear-gradient(145deg,#4c2028d9,#a45646c9),url('../assets/images/snack-tour-cookies.jpg') center/cover fixed}.snack-mode .snow{opacity:.35}.snack-mode .intro h1{text-shadow:0 3px 15px #3a1518}
+.snack-mode .door-slot .snack-door{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;overflow:hidden;border:5px solid #82451f;border-radius:22px;background:linear-gradient(145deg,#d58e48,#ad632d);box-shadow:inset 0 0 0 4px #f2c891,0 8px 0 #542b20,0 12px 18px #35181970;color:#fff8e8;text-shadow:0 1px 2px #5a2d19;padding:17px 8px 12px}.snack-mode .snack-door::before{inset:9px;border:2px dashed #fff1d0aa;border-radius:15px;box-shadow:none}.snack-mode .snack-door::after{display:none}.snack-door:hover{filter:brightness(1.12);transform:translateY(-3px)}.snack-icing,.snack-flag,.snack-country,.snack-icon{position:relative}.snack-icing{color:#fff3db;font-size:13px;letter-spacing:4px}.snack-flag{font-size:2.3rem;line-height:1.1}.snack-country{font-weight:800;font-size:clamp(.7rem,1.5vw,.9rem);line-height:1.15}.snack-icon{font-size:1.25rem}.snack-detail-art{display:grid;place-items:center;height:180px;margin:20px 0;border-radius:18px;background:radial-gradient(circle,#fff5dc,#f0c69b);font-size:6rem}.modal-inner .snack-detail-art+h3{margin:0 0 8px;font-size:1.6rem;color:#5d3028}
+.snack-rumble{animation:snack-quake 1.1s both}.snack-rumble .door-slot{animation:snack-drop .65s .45s both}.snack-arrival .snack-slot{animation:snack-rise .6s both;animation-delay:var(--delay)}
+@keyframes snack-quake{0%,100%{transform:translate(0)}15%{transform:translate(-8px,3px) rotate(-.4deg)}30%{transform:translate(8px,-3px) rotate(.4deg)}45%{transform:translate(-9px,2px)}60%{transform:translate(7px,-2px)}75%{transform:translate(-4px,2px)}}
+@keyframes snack-drop{to{opacity:0;transform:translateY(45px) scale(.85)}}@keyframes snack-rise{from{opacity:0;transform:translateY(60px) scale(.8)}70%{transform:translateY(-7px) scale(1.03)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.snack-rumble,.snack-rumble .door-slot,.snack-arrival .snack-slot{animation:none}.snack-door:hover{transform:none}}
+
+.snack-detail-art img{width:100%;height:100%;object-fit:cover;border-radius:18px}

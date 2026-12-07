@@ -11,7 +11,7 @@ test('the logo unlocks all doors on the fourth click', async () => {
     addEventListener(type, callback) { this[type] = callback; }
     showModal() { this.open = true; }
   }
-  const elements = Object.fromEntries(['#modal', '#content', '#doors', '#language', '.close', '.brand-logo', '.intro h1', '#snow'].map(selector => [selector, new Element()]));
+  const elements = Object.fromEntries(['#modal', '#content', '#doors', '#language', '.close', '.brand-logo', '.intro h1', '#snow', '.snack-back'].map(selector => [selector, new Element()]));
   const timers = [];
   const played = [];
   let reducedMotion = false;
