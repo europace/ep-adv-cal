@@ -32,8 +32,6 @@ Door sound: [qubodup, Door Open, Door Close Set](https://lpc.opengameart.org/con
 
 Snack tour background: [Christmas cookies](https://commons.wikimedia.org/wiki/File:Christmas-cookies-553457_(24326015945).jpg) by www.Pixel.la Free Stock Photos, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
-Snack tour gingerbread photo: [Gingerbread men cookies](https://commons.wikimedia.org/wiki/File:Gingerbread_men_cookies.jpg) by Montgummery, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Country associations in the sweet tour celebrate local favourites; some sweets have shared histories.
 
-Snack tour Stollen photo: [Christmas stollen](https://commons.wikimedia.org/wiki/File:Christmas-stollen-1768907_1920.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
-
-Snack tour origin checks: [Mince pies](https://en.wikipedia.org/wiki/Mince_pie) and [Christmas pudding](https://en.wikipedia.org/wiki/Christmas_pudding) are English; [Yule log cake](https://en.wikipedia.org/wiki/Yule_log_(cake)) likely originated in France; [panettone](https://en.wikipedia.org/wiki/Panettone) originated in Italy. [Globo's pavê history](https://receitas.globo.com/blog/curiosidades-e-gastronomia/receita-de-pave-como-surgiu-a-sobremesa-hit-do-natal-e-ano-novo.ghtml) describes the Brazilian dessert and its Christmas association. Some shared or regional recipes have disputed histories; country placement alone does not establish a unique origin.
+Sweet tour pop: [Cute Pop Sound Effects](https://www.youtube.com/watch?v=QvghQOO3K-I), audio linked by SOUNDFX FREE; the video credits unspecified owners and describes it as for entertainment purposes.

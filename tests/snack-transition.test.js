@@ -33,6 +33,8 @@ test('the emerging snack doors remain in place after the transition', async () =
     for(let i=0;i<4;i++)elements['.brand-logo'].onclick();
     elements['#doors'].children[20].children[0].click();
     timers.find(timer=>timer.delay===1250).callback();
+    await Promise.resolve();
+    await Promise.resolve();
     const slots=elements['#doors'].children;
     const emerging=slots.map(slot=>slot.children[1]);
     assert.equal(emerging.length,24);
