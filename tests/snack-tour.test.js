@@ -12,3 +12,10 @@ test('door 21 offers 24 translated country treats and a local backdrop', async (
   for (const snack of snacks) assert.ok(snack.length === 7 && snack.every(Boolean));
   await access(new URL('../public/assets/images/snack-tour-cookies.jpg', import.meta.url));
 });
+
+test('door replacement order is shuffled without losing or repeating slots', async () => {
+  const { shuffledDoorIndexes } = await import('../public/js/snack-tour.js');
+  const order = shuffledDoorIndexes(24, () => 0);
+  assert.deepEqual([...order].sort((a, b) => a - b), Array.from({length: 24}, (_, i) => i));
+  assert.notDeepEqual(order, Array.from({length: 24}, (_, i) => i));
+});
