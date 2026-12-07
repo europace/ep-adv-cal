@@ -11,7 +11,7 @@ test('door 21 offers 24 translated country treats and a local backdrop', async (
   assert.equal(new Set(snacks.map(snack => snack[2])).size, 24);
   for (const snack of snacks) {
     assert.ok(snack.length === 7 && snack.every(Boolean));
-    assert.equal(moreSnacks[snack[2]].length, 2);
+    assert.ok(moreSnacks[snack[2]].length <= 2);
     assert.ok(moreSnacks[snack[2]].every(treat => treat.length === 3 && treat.every(Boolean)));
   }
   await access(new URL('../public/assets/images/snack-tour-cookies.jpg', import.meta.url));
@@ -22,4 +22,11 @@ test('door replacement order is shuffled without losing or repeating slots', asy
   const order = shuffledDoorIndexes(24, () => 0);
   assert.deepEqual([...order].sort((a, b) => a - b), Array.from({length: 24}, (_, i) => i));
   assert.notDeepEqual(order, Array.from({length: 24}, (_, i) => i));
+});
+
+test('generic year-round treats are not presented as Christmas traditions', () => {
+  const removed = ['Suklaakonvehdit', 'Pain d’épices', 'Kerstkoekjes', 'Biscoitos de Natal', 'Christmas cookies', 'Leche flan'];
+  const names = [...snacks.map(snack => snack[3]), ...Object.values(moreSnacks).flat().map(snack => snack[0])];
+  for (const name of removed) assert.ok(!names.includes(name), name);
+  assert.equal(moreSnacks.Japan.length, 0);
 });
