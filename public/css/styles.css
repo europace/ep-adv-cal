@@ -364,3 +364,9 @@ dialog.santa-rpg-dialog{width:min(760px,calc(100% - 28px))}
 @media(prefers-reduced-motion:reduce){.snack-door:hover{transform:none}}
 
 .snack-detail-art img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+
+/* The title shrinks into the new heading after the scene changes. */
+.intro h1.title-morph-out{animation:title-morph-out .3s ease-in forwards}.intro h1.title-morph-in{animation:title-morph-in .4s ease-out both}
+@keyframes title-morph-out{to{opacity:0;transform:translateY(-12px) scale(.9);filter:blur(4px)}}
+@keyframes title-morph-in{from{opacity:0;transform:translateY(12px) scale(.9);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.intro h1.title-morph-out,.intro h1.title-morph-in{animation:none}}

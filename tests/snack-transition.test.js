@@ -48,7 +48,12 @@ test('the emerging snack doors remain in place after the transition', async () =
     assert.equal(elements['.intro h1'].textContent,'Adventskalender');
     assert.equal(elements['.snack-controls'].hidden,true);
     timers.find(timer=>timer.delay===1500).callback();
+    assert.equal(elements['.intro h1'].textContent,'Adventskalender');
+    assert.equal(elements['.intro h1'].classList.contains('title-morph-out'),true);
+    timers.find(timer=>timer.delay===300).callback();
     assert.equal(elements['.intro h1'].textContent,'Süße Weltreise');
+    assert.equal(elements['.intro h1'].classList.contains('title-morph-in'),true);
+    timers.find(timer=>timer.delay===400).callback();
     assert.equal(elements['.snack-controls'].hidden,false);
     assert.equal(elements['#doors'].inert,false);
   } finally {Object.assign(globalThis,originals)}
