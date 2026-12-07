@@ -1,6 +1,7 @@
 import { snacks, shuffledDoorIndexes } from './snack-tour.js?v=14';
 import { prepareSnackSound, playSnackTransition } from './snack-sound.js?v=8';
-import { days, germanDays, placeholder } from './days.js?v=20';
+import { days, germanDays, placeholder } from './days.js?v=21';
+import { renderChristmasPickle } from './christmas-pickle.js?v=4';
 import { renderGiftDeck } from './gift-deck.js?v=5';
 import { renderChristmasTree } from './christmas-tree.js?v=14';
 import { copy } from './strings.js';
@@ -48,7 +49,7 @@ function showWaiting(n){
  content.append(title,message);dialog.showModal();
 }
 // Content is authored by the calendar team; don't paste untrusted HTML here.
-function openDay(n){const t=copy[language];dialog.classList.toggle('hunt-dialog',days[n]?.type==='hunt');dialog.classList.toggle('movies-dialog',['movies','songs'].includes(days[n]?.type));dialog.classList.toggle('santa-rpg-dialog',days[n]?.type==='santa-rpg');if(['movies','songs'].includes(days[n]?.type))dialog.querySelector('.modal-inner').scrollTop=0;const d=translatedDay(n)||{...placeholder,title:t.placeholder,text:t.placeholderText};content.replaceChildren();const title=document.createElement('h2');title.id='modal-title';title.textContent=d.title;const text=document.createElement('p');text.textContent=d.text||'';content.append(title);if(d.text)content.append(text);if(d.gif){const image=document.createElement('img');image.className='welcome-gif';image.src=d.gif;image.alt=t.gifAlt;content.append(image)}
+function openDay(n){const t=copy[language];dialog.classList.toggle('hunt-dialog',['hunt','christmas-pickle'].includes(days[n]?.type));dialog.classList.toggle('movies-dialog',['movies','songs'].includes(days[n]?.type));dialog.classList.toggle('santa-rpg-dialog',days[n]?.type==='santa-rpg');if(['movies','songs'].includes(days[n]?.type))dialog.querySelector('.modal-inner').scrollTop=0;const d=translatedDay(n)||{...placeholder,title:t.placeholder,text:t.placeholderText};content.replaceChildren();const title=document.createElement('h2');title.id='modal-title';title.textContent=d.title;const text=document.createElement('p');text.textContent=d.text||'';content.append(title);if(d.text)content.append(text);if(d.gif){const image=document.createElement('img');image.className='welcome-gif';image.src=d.gif;image.alt=t.gifAlt;content.append(image)}
 // Each logo: [x %, y %, size px, rotation degrees, opacity 0–1]. Rotation and opacity are optional.
 if(d.type==='hunt'){
  const sceneImage='assets/images/hunt-scene.jpg';
@@ -78,6 +79,7 @@ if(d.type==='christmas-tree')renderChristmasTree(content,language);
 if(d.type==='santa-family')renderSantaFamily(content,language);
 if(d.type==='santa-rpg')renderSantaRpg(content,language);
 if(d.type==='santa-shopping')renderSantaShopping(content,language);
+if(d.type==='christmas-pickle')renderChristmasPickle(content,language);
 if(d.type==='north-pole'){
  const video=document.createElement('iframe');video.className='record-video';video.title=d.title;video.src='https://www.youtube.com/embed/KIc_EKADsOI?autoplay=1&mute=1&playsinline=1&enablejsapi=1';video.allow='autoplay; encrypted-media; picture-in-picture';video.allowFullscreen=true;
  const link=document.createElement('a');link.href='https://www.youtube.com/watch?v=KIc_EKADsOI';link.target='_blank';link.rel='noopener noreferrer';link.textContent=language==='de'?'Livestream und Chat auf YouTube öffnen ↗':'Open the livestream and chat on YouTube ↗';content.append(video,link);
