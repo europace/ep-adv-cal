@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { access } from 'node:fs/promises';
-import { snacks } from '../public/js/snack-tour.js';
+import { snacks, moreSnacks } from '../public/js/snack-tour.js';
 import { days, germanDays } from '../public/js/days.js';
 
 test('door 21 offers 24 translated country treats and a local backdrop', async () => {
@@ -9,7 +9,11 @@ test('door 21 offers 24 translated country treats and a local backdrop', async (
   assert.ok(germanDays[21].title);
   assert.equal(snacks.length, 24);
   assert.equal(new Set(snacks.map(snack => snack[2])).size, 24);
-  for (const snack of snacks) assert.ok(snack.length === 7 && snack.every(Boolean));
+  for (const snack of snacks) {
+    assert.ok(snack.length === 7 && snack.every(Boolean));
+    assert.equal(moreSnacks[snack[2]].length, 2);
+    assert.ok(moreSnacks[snack[2]].every(treat => treat.length === 3 && treat.every(Boolean)));
+  }
   await access(new URL('../public/assets/images/snack-tour-cookies.jpg', import.meta.url));
 });
 

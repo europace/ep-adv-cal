@@ -370,3 +370,8 @@ dialog.santa-rpg-dialog{width:min(760px,calc(100% - 28px))}
 @keyframes title-morph-out{to{opacity:0;transform:translateY(-12px) scale(.9);filter:blur(4px)}}
 @keyframes title-morph-in{from{opacity:0;transform:translateY(12px) scale(.9);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){.intro h1.title-morph-out,.intro h1.title-morph-in{animation:none}}
+
+/* Keep the same door dimensions before, during and after the swap. */
+.grid{grid-auto-rows:160px}
+@media(max-width:650px){.grid{grid-auto-rows:135px}}
+.snack-treat{margin-top:12px;padding:16px 18px;border:1px solid #ead2bd;border-radius:14px;background:#fffaf3}.modal-inner .snack-treat h3{margin:0 0 4px;color:#683b30;font-size:1.1rem}.modal-inner .snack-treat p{margin:0}.snack-treat img{display:block;width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:12px}
