@@ -35,3 +35,5 @@ Snack tour background: [Christmas cookies](https://commons.wikimedia.org/wiki/Fi
 Country associations in the sweet tour celebrate local favourites; some sweets have shared histories.
 
 Sweet tour pop: [Cute Pop Sound Effects](https://www.youtube.com/watch?v=QvghQOO3K-I), audio linked by SOUNDFX FREE; the video credits unspecified owners and describes it as for entertainment purposes.
+
+Door 24 music: [8 bit battle theme](https://opengameart.org/content/8-bit-battle-theme-famitracker) by celestialghost8 and [Happy synths loop with slight christmas feeling](https://opengameart.org/content/happy-synths-loop-with-slight-christmas-feeling) by 3xBlast (both CC0). The sleigh track is streamed from OpenGameArt.

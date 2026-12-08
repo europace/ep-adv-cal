@@ -16,7 +16,7 @@ import { renderSantaJourney } from './santa-journey.js?v=6';
 import { renderChristmasPlaces } from './christmas-places.js?v=7';
 import { renderSantaShopping } from './santa-shopping.js?v=6';
 import { renderSantaFamily } from './santa-family.js?v=3';
-import { renderSantaRpg } from './santa-rpg.js?v=12';
+import { renderSantaRpg } from './santa-rpg.js?v=14';
 
 let language='de';
 let youtubeApi;

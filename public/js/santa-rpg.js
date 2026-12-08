@@ -212,6 +212,20 @@ export function renderSantaRpg(content, language = 'de') {
   const t = copy[language] ?? copy.de;
   const map = parseMap(MAP_ROWS);
   const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+  let music;
+  function stopMusic() {
+    if (!music) return;
+    music.pause();
+    music = null;
+  }
+  function playMusic(src, volume = 0.35) {
+    stopMusic();
+    if (typeof Audio === 'undefined') return;
+    music = new Audio(src);
+    music.loop = true;
+    music.volume = volume;
+    music.play().catch(() => {});
+  }
 
   const tiles = { wall: bake(SPRITES.wall), path: bake(SPRITES.path), grass: bake(SPRITES.grass), exit: bake(SPRITES.exit) };
   const sleighSprite = bake(SPRITES.sleigh, 3);
@@ -357,6 +371,7 @@ export function renderSantaRpg(content, language = 'de') {
   document.addEventListener('keyup', onKeyUp);
   globalThis.addEventListener?.('blur', onBlur);
   const unbind = () => {
+    stopMusic();
     document.removeEventListener('keydown', onKeyDown);
     document.removeEventListener('keyup', onKeyUp);
     globalThis.removeEventListener?.('blur', onBlur);
@@ -453,6 +468,7 @@ export function renderSantaRpg(content, language = 'de') {
   // Battle flow.
   // The first team member is sent out automatically after the opening text, so the Grinch is seen first.
   function startBattle() {
+    playMusic('assets/audio/grinch-battle.wav');
     const team = state.followers.map(member => ({ id: member.id, kind: member.kind, number: member.number }));
     const battle = createBattle(team);
     state.mode = 'battle';
@@ -629,6 +645,7 @@ export function renderSantaRpg(content, language = 'de') {
     return clamp((now - anim.start) / (anim.until - anim.start), 0, 1);
   }
   function won() {
+    stopMusic();
     state.mode = 'explore';
     state.battle = null;
     state.view = null;
@@ -637,6 +654,7 @@ export function renderSantaRpg(content, language = 'de') {
   // Unreachable with the current stats (Mrs Claus takes no damage), kept as a safety net.
   // The trail is restarted here, so the followers fall in behind Santa again on the next step.
   function whiteout() {
+    stopMusic();
     const spot = map.encounters[0];
     state.mode = 'explore';
     state.battle = null;
@@ -650,6 +668,7 @@ export function renderSantaRpg(content, language = 'de') {
     state.mode = 'ending';
     state.held = [];
     say(t.exitLines, () => {
+      playMusic('https://opengameart.org/sites/default/files/Christmas%20synths.ogg', 0.25);
       // The victory scene plays on the canvas, then the thank-you panel appears. Reduced motion goes straight to it.
       state.victory = reduced ? null : { start: state.lastNow };
       if (!state.victory) return showEnding();
@@ -765,6 +784,7 @@ export function renderSantaRpg(content, language = 'de') {
     }
   }
   function restart() {
+    stopMusic();
     state.mode = 'explore';
     state.victory = null;
     state.battle = null;

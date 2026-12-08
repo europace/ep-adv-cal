@@ -42,6 +42,8 @@ function route(from, to, gateOpen) {
 // Mounts the game against a small DOM stub and hands the script some controls to drive it.
 function runGame(language, script) {
   const oldDocument = globalThis.document, oldRaf = globalThis.requestAnimationFrame, oldWindow = globalThis.addEventListener;
+  const oldAudio = globalThis.Audio;
+  const tracks = [];
   const drawn = [];
   // Keys are listened to on the page, so the stub keeps document-level listeners.
   const docListeners = {};
@@ -74,6 +76,11 @@ function runGame(language, script) {
   const queue = [];
   let now = 0;
   try {
+    globalThis.Audio = class {
+      constructor(src) { this.src = src; this.paused = false; tracks.push(this); }
+      play() { return Promise.resolve(); }
+      pause() { this.paused = true; }
+    };
     globalThis.document = {
       createElement: tag => new Element(tag),
       addEventListener: (type, callback) => { (docListeners[type] ||= []).push(callback); },
@@ -93,7 +100,7 @@ function runGame(language, script) {
     const keydown = event => docListeners.keydown.forEach(callback => callback(event));
     const keyup = event => docListeners.keyup.forEach(callback => callback(event));
     const api = {
-      root, drawn, menu, ending,
+      root, drawn, menu, ending, tracks,
       text: () => box.children[0].textContent,
       pending: () => !box.children[1].hidden,
       // True while the wipe overlay is still running: it is the only thing drawn in the wipe colour.
@@ -138,6 +145,7 @@ function runGame(language, script) {
     globalThis.document = oldDocument;
     globalThis.requestAnimationFrame = oldRaf;
     globalThis.addEventListener = oldWindow;
+    globalThis.Audio = oldAudio;
   }
 }
 
@@ -288,6 +296,8 @@ test('the command grid has FIGHT, BAG, FAMILY and RUN in that order', () => {
     game.settle();
     game.walk(route(spot('rudolf'), map.encounters[0], true));
     game.settle();
+    assert.match(game.tracks[0].src, /grinch-battle\.wav$/);
+    assert.equal(game.tracks[0].loop, true);
     const labels = game.menuButtons().map(button => button.children.find(child => child.className === 'srpg-move-info').children[0].textContent);
     assert.deepEqual(labels, [copy.en.commands.fight, copy.en.commands.bag, copy.en.commands.family, copy.en.commands.run]);
   });
@@ -460,11 +470,14 @@ test('Santa collects an elf and Mrs Claus, enters the field and defeats the Grin
     clickMenu(game, copy.en.moves['cookie-smack']);
     game.settle();
     assert.equal(game.text(), copy.en.wayClear[1]);
+    assert.equal(game.tracks[0].paused, true);
     assert.equal(game.menu.hidden, true);
 
     // With the Grinch gone, Santa runs for the exit and the thank-you screen appears.
     game.walk(route(map.encounters[0], map.exit, true));
     game.settle();
+    assert.match(game.tracks[1].src, /Christmas%20synths\.ogg$/);
+    assert.equal(game.tracks[1].loop, true);
     // The sleigh scene plays first. Santa cannot move during it, and the thank-you panel waits for it to finish.
     assert.equal(game.ending.hidden, true, 'the panel waits for the sleigh');
     const at = game.drawn.length;
@@ -485,6 +498,9 @@ test('Santa collects an elf and Mrs Claus, enters the field and defeats the Grin
     game.frame(120); // about 2 s later
     const giftPixels = game.drawn.slice(late).filter(([name, w, h]) => name === 'fillRect' && w === 4 && h === 4);
     assert.ok(giftPixels.length > 0, 'gifts keep being thrown out of the sleigh during the hold');
+    game.screen.isConnected = false;
+    game.frame();
+    assert.equal(game.tracks[1].paused, true, 'closing the game stops the music');
   });
 });
 
