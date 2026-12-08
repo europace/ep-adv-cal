@@ -1,5 +1,6 @@
 // Edit this list to add your own days. Images can be relative paths, e.g. images/pet.jpg.
 export const days = {
+  16: {type:'wish-globe', icon:'✨', title:'A little wish', text:'This is a wish tree: legend has it that a wish hung on its branches will come true. Among its twinkling lights hangs a wish to buy a home and live there with a partner. But have you heard of the Snow Globe of Wishes? It holds a little magic of its own.'},
   18: {type:'gift-deck', icon:'🎁', title:'The gifts money can’t buy', text:'When we need a gift, it’s easy to search online for something popular and have it delivered. But the gifts we remember most aren’t always the ones with a price tag. Sometimes the real gift is someone’s time, attention, effort or understanding. What is the best gift you can give that money can’t buy?'},
   21: {type:'snack-tour', icon:'🍬', title:'A sweet world tour', text:'Discover sweets from around the world.'},
   13: {type:'christmas-places', icon:'🌍', title:'Where in the world?', text:'Seven Christmas places are waiting to be found. Pick a spot on the map and see how close your guess is.'},
@@ -50,6 +51,7 @@ export const days = {
 };
 // Keep the English days above and add their German translations here.
 export const germanDays = {
+  16: {title:'Ein kleiner Wunsch', text:'Das ist ein Wunschbaum: Der Legende nach gehen Wünsche in Erfüllung, wenn man sie an seine Zweige hängt. Zwischen den funkelnden Lichtern hängt der Wunsch, gemeinsam mit dem Partner ein Haus zu kaufen und darin zu wohnen. Aber hast du schon von der Schneekugel der Wünsche gehört? Sie birgt ihren ganz eigenen Zauber.'},
   18: {title:'Geschenke, die man nicht kaufen kann', text:'Wenn wir ein Geschenk suchen, ist es leicht, online etwas Beliebtes zu bestellen. Doch die Geschenke, an die wir uns am liebsten erinnern, haben nicht immer ein Preisschild. Manchmal sind Zeit, Aufmerksamkeit, Mühe oder Verständnis das eigentliche Geschenk. Was ist das schönste Geschenk, das man nicht kaufen kann?'},
   21: {title:'Süße Weltreise', text:'Entdecke Süßes aus aller Welt.'},
   13: {title:'Wo auf der Welt?', text:'Sieben weihnachtliche Orte warten darauf, entdeckt zu werden. Setze einen Punkt auf der Karte und finde heraus, wie nah dein Tipp liegt.'},
