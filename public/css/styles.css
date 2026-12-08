@@ -419,3 +419,26 @@ dialog.santa-rpg-dialog{width:min(760px,calc(100% - 28px))}
 .pickle-ornament{position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:none;font-size:17px;line-height:1;cursor:pointer}
 .pickle-ornament:disabled{opacity:.45;cursor:default}
 .pickle-ornament.found{filter:drop-shadow(0 0 6px #ffdf70)}
+
+/* Door 16: a quiet wish in a little winter world. */
+.wish-experience{text-align:center;margin:24px auto 0}
+.wish-photo{display:block;width:min(100%,390px);max-height:440px;object-fit:cover;object-position:center 51%;margin:0 auto 22px;border-radius:18px;box-shadow:0 12px 30px #49395135}
+.wish-button{border:1px solid #b88b58;border-radius:999px;padding:13px 24px;background:linear-gradient(135deg,#f9dfab,#e8b974);color:#392a2e;font-weight:700;cursor:pointer;box-shadow:0 5px 15px #7b563c30;transition:transform .2s,box-shadow .2s}
+.wish-button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #7b563c40}.wish-button:focus-visible{outline:3px solid #805091;outline-offset:4px}
+.wish-stage{position:relative;width:min(100%,440px);margin:0 auto 22px;padding:15px 15px 0;filter:drop-shadow(0 14px 18px #48395335);transform-origin:50% 90%}
+.wish-globe{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 35px #e4c89499,inset 0 0 25px #fff8}
+.wish-globe img{display:block;width:100%;height:100%}.wish-snow{position:absolute;inset:2%;border-radius:50%;overflow:hidden;pointer-events:none}
+.wish-flake{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;opacity:0}
+.wish-magic{position:absolute;left:var(--x);top:var(--y);font-size:clamp(16px,4vw,24px);line-height:1;opacity:0;filter:drop-shadow(0 0 7px #ffeaa5)}
+.wish-blessing{position:absolute;left:12%;right:12%;top:39%;z-index:2;padding:12px 8px;color:#ffdf8a;font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-size:clamp(22px,6vw,32px);font-style:italic;font-weight:700;line-height:1.15;letter-spacing:.015em;text-shadow:0 2px 3px #2b2034,0 0 12px #b97827,0 0 22px #ffe49d;opacity:0;pointer-events:none}
+.wish-stage.is-shaking .wish-blessing{animation:wish-blessing-in 6s .65s ease-in-out both}
+@keyframes wish-blessing-in{0%{opacity:0;transform:translateY(12px) scale(.92)}20%,65%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-5px) scale(1)}}
+.wish-base{position:relative;width:77%;height:49px;margin:-15px auto 0;border:2px solid #a97d51;border-radius:12px 12px 22px 22px;background:linear-gradient(#5c3a36,#9b6b4a 30%,#4c3031 85%,#b58b60);box-shadow:inset 0 3px 0 #efd19b,0 6px 0 #49302e;display:grid;place-items:center;color:#f5d99e;font-size:15px}
+.wish-stage.is-shaking{animation:wish-shake 1.35s cubic-bezier(.36,.07,.19,.97)}
+.wish-snow.is-swirling .wish-flake{animation:wish-snowfall var(--duration) var(--delay) ease-in-out 3 both}
+.wish-snow.is-swirling .wish-magic{animation:wish-magic 3s var(--delay) ease-in-out 2 both}
+@keyframes wish-magic{0%,100%{opacity:0;transform:translate(0,22px) scale(.3) rotate(-20deg)}25%{opacity:1;transform:translate(var(--drift),-12px) scale(1.1) rotate(12deg)}65%{opacity:1;transform:translate(calc(var(--drift) * -.5),-45px) scale(.9) rotate(-8deg)}90%{opacity:0;transform:translate(var(--drift),-70px) scale(.5)}}
+@keyframes wish-shake{0%,100%{transform:rotate(0)}12%{transform:rotate(-9deg)}24%{transform:rotate(9deg)}36%{transform:rotate(-7deg)}48%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}72%{transform:rotate(4deg)}84%{transform:rotate(-2deg)}}
+@keyframes wish-snowfall{0%{opacity:0;transform:translate(calc(var(--drift) * -.5),65px) scale(.6)}8%{opacity:1}30%{transform:translate(var(--drift),-65px) scale(1)}60%{opacity:1;transform:translate(calc(var(--drift) * -.7),-10px) scale(.85)}90%{opacity:.9}100%{opacity:0;transform:translate(var(--drift),100px) scale(.7)}}
+.modal-inner .wish-message{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.wish-button{transition:none}.wish-stage.is-shaking{animation:none}.wish-snow.is-swirling .wish-flake{animation:none;opacity:.8}.wish-snow.is-swirling .wish-magic{animation:none;opacity:1}.wish-stage.is-shaking .wish-blessing{animation:none;opacity:1}}

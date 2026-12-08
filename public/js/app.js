@@ -1,6 +1,7 @@
+import { renderWishGlobe } from './wish-globe.js?v=8';
 import { snacks, shuffledDoorIndexes } from './snack-tour.js?v=14';
 import { prepareSnackSound, playSnackTransition } from './snack-sound.js?v=8';
-import { days, germanDays, placeholder } from './days.js?v=32';
+import { days, germanDays, placeholder } from './days.js?v=34';
 import { renderChristmasPickle } from './christmas-pickle.js?v=4';
 import { renderGiftDeck } from './gift-deck.js?v=5';
 import { renderChristmasTree } from './christmas-tree.js?v=14';
@@ -68,6 +69,7 @@ if(d.link){const link=document.createElement('a');link.href=d.link;link.target='
 if(d.type==='santa-journey')renderSantaJourney(content,d.entries,language,title,text);
 if(d.type==='christmas-places')renderChristmasPlaces(content,language);
 if(d.type==='gift-deck')renderGiftDeck(content,language);
+if(d.type==='wish-globe')renderWishGlobe(content,language,title,text);
 if(d.type==='fortune')renderFortune(content,language);
 if(d.type==='stockings')renderStockings(content,language);
 if(d.type==='tictactoe')renderTicTacToe(content,language);
