@@ -407,6 +407,15 @@ dialog.santa-rpg-dialog{width:min(760px,calc(100% - 28px))}
 .gift-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:28px}.modal-inner .gift-count{margin:0;min-width:52px;font-size:13px;font-weight:700;letter-spacing:.1em;color:#77708a}.gift-nav button,.gift-end button{border:0;border-radius:999px;padding:10px 16px;background:#8a4553;color:white;font:700 14px system-ui;cursor:pointer}.gift-nav button:disabled{opacity:.4;cursor:default}.gift-end{min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:#292241;font-family:Georgia,serif;font-size:24px}
 .modal-inner .gift-end p{margin:0;font:16px/1.5 system-ui}
 @media(prefers-reduced-motion:reduce){.gift-deck-card{transition:none}.gift-moving{animation:none}}
+
+.fact-slide{margin-top:20px;padding:20px;background:#fff;border:1px solid #e2def2;border-radius:18px;box-shadow:0 8px 24px #2926500f;color:#25254c}
+.fact-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.fact-slide h3{margin:18px 0 8px;font-size:22px;line-height:1.25}
+.fact-slide p{margin:0;font-size:17px;line-height:1.6;color:#4d4a6e}
+.fact-nav{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+.fact-nav button{width:44px;height:44px;border-radius:50%;border:1px solid #d8d3ed;background:#fff;color:#25254c;font-size:18px;cursor:pointer}
+.fact-nav button:disabled{opacity:.35;cursor:default}
+.fact-count{font-size:14px;font-weight:700;color:#625e80}
 .pickle-ornament{position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:none;font-size:17px;line-height:1;cursor:pointer}
 .pickle-ornament:disabled{opacity:.45;cursor:default}
 .pickle-ornament.found{filter:drop-shadow(0 0 6px #ffdf70)}
