@@ -1,6 +1,6 @@
 // Edit this list to add your own days. Images can be relative paths, e.g. images/pet.jpg.
 export const days = {
-  19: {type:'gift-deck', icon:'🎁', title:'The gifts money can’t buy', text:'When we need a gift, it’s easy to search online for something popular and have it delivered. But the gifts we remember most aren’t always the ones with a price tag. Sometimes the real gift is someone’s time, attention, effort or understanding. What is the best gift you can give that money can’t buy?'},
+  18: {type:'gift-deck', icon:'🎁', title:'The gifts money can’t buy', text:'When we need a gift, it’s easy to search online for something popular and have it delivered. But the gifts we remember most aren’t always the ones with a price tag. Sometimes the real gift is someone’s time, attention, effort or understanding. What is the best gift you can give that money can’t buy?'},
   21: {type:'snack-tour', icon:'🍬', title:'A sweet world tour', text:'Discover sweets from around the world.'},
   13: {type:'christmas-places', icon:'🌍', title:'Where in the world?', text:'Seven Christmas places are waiting to be found. Pick a spot on the map and see how close your guess is.'},
   9: {type:'santa-journey', icon:'✉️', title:'How to reach Santa', text:'From letters to a face-to-face hello, discover ways to reach Santa — and track his journey on Christmas Eve.', entries:[
@@ -19,6 +19,12 @@ export const days = {
   11: {type:'songs', icon:'🎵', title:'The Christmas song top 10', text:'Can you name the ten most-streamed Christmas songs on Spotify? Guess a title to hear a preview!'},
   10: {type:'odd-one-out', icon:'🎄', title:'Spot the odd one out', text:'Find the emoji that appears only once in each of ten levels as fast as you can!'},
   5: {type:'record', icon:'🎵', title:'A little Christmas music', text:'Let the record spin and settle in for a festive moment.'},
+  19: {type:'facts', icon:'🎅', title:'Christmas fun facts', text:'Did you know there are schools where you can learn to be Santa? Here are some surprising Christmas fun facts.', link:'https://www.morningbrew.com/stories/going-to-school-to-learn-how-to-become-santa', linkText:'Read the Morning Brew article ↗', entries:[
+    {name:'The oldest Santa school', icon:'🏫', image:'assets/images/door-18-santa-school.jpg', alt:'A man in a suit and Santa Claus stand in front of the Santa Claus School building.', text:'The Charles W. Howard Santa Claus School in Midland, Michigan, has trained Santas since 1937. It calls itself “the Harvard of Santa Schools”.'},
+    {name:'Three days a year', icon:'🗓️', image:'assets/images/door-18-seminar-room.jpg', alt:'Santas in red outfits sit in a row of chairs at a seminar.', text:'The seminar runs once a year each fall. Tuition for 2027 is $660 for new students and $630 for alumni.'},
+    {name:'What students learn', icon:'🎭', image:'assets/images/door-18-santa-singing.jpg', alt:'Several Santas in red shirts and white beards sing together in a wooden hall.', text:'Acting and improv, so Santas can answer children’s questions on the spot. Many schools also teach American Sign Language to talk with deaf children.'},
+    {name:'How much Santa can earn', icon:'💰', image:'assets/images/door-18-santa-money.jpg', alt:'A smiling Santa in sunglasses holds a fan of dollar bills.', text:'Susen Mesco, who runs a separate Santa school in Denver, says a working Santa can earn up to $70,000 per season. Custom suits can cost up to $8,500.'}
+  ]},
   17: {type:'movies', icon:'🎬', title:'The Christmas movie top 10', text:'Can you name the ten biggest Christmas movies at the worldwide box office? Guess in English or German.'},
   1: {type:'fortune', icon:'🍪', title:'A little fortune for you', text:'A little cookie, a big surprise: what does it have in store for you?'},
   2: {type:'poll', icon:'🤔', title:'The Great Debate', rounds:[
@@ -44,7 +50,7 @@ export const days = {
 };
 // Keep the English days above and add their German translations here.
 export const germanDays = {
-  19: {title:'Geschenke, die man nicht kaufen kann', text:'Wenn wir ein Geschenk suchen, ist es leicht, online etwas Beliebtes zu bestellen. Doch die Geschenke, an die wir uns am liebsten erinnern, haben nicht immer ein Preisschild. Manchmal sind Zeit, Aufmerksamkeit, Mühe oder Verständnis das eigentliche Geschenk. Was ist das schönste Geschenk, das man nicht kaufen kann?'},
+  18: {title:'Geschenke, die man nicht kaufen kann', text:'Wenn wir ein Geschenk suchen, ist es leicht, online etwas Beliebtes zu bestellen. Doch die Geschenke, an die wir uns am liebsten erinnern, haben nicht immer ein Preisschild. Manchmal sind Zeit, Aufmerksamkeit, Mühe oder Verständnis das eigentliche Geschenk. Was ist das schönste Geschenk, das man nicht kaufen kann?'},
   21: {title:'Süße Weltreise', text:'Entdecke Süßes aus aller Welt.'},
   13: {title:'Wo auf der Welt?', text:'Sieben weihnachtliche Orte warten darauf, entdeckt zu werden. Setze einen Punkt auf der Karte und finde heraus, wie nah dein Tipp liegt.'},
   9: {title:'So erreichst du den Weihnachtsmann', text:'Vom Brief bis zum persönlichen Hallo: Entdecke Wege, den Weihnachtsmann zu erreichen – und verfolge seine Reise an Heiligabend.', entries:[
@@ -63,6 +69,12 @@ export const germanDays = {
   11: {title:'Die Weihnachtslieder-Top 10', text:'Kennst du die zehn meistgestreamten Weihnachtslieder auf Spotify? Rate einen Titel und höre eine Hörprobe!'},
   10: {title:'Finde das andere Emoji', text:'Finde in zehn Leveln so schnell du kannst das Emoji, das nur einmal vorkommt!'},
   5: {title:'Ein bisschen Weihnachtsmusik', text:'Lass die Platte drehen und genieße einen weihnachtlichen Moment.'},
+  19: {title:'Weihnachts-Fun-Facts', text:'Wusstest du, dass man lernen kann, der Weihnachtsmann zu sein? Hier sind ein paar überraschende Weihnachts-Fun-Facts.', link:'https://www.morningbrew.com/stories/going-to-school-to-learn-how-to-become-santa', linkText:'Zum Morning-Brew-Artikel ↗', entries:[
+    {name:'Die älteste Weihnachtsmann-Schule', icon:'🏫', alt:'Ein Mann im Anzug und ein Weihnachtsmann stehen vor dem Gebäude der Santa Claus School.', text:'Die Charles W. Howard Santa Claus School in Midland im US-Bundesstaat Michigan bildet seit 1937 Weihnachtsmänner aus. Sie nennt sich „das Harvard der Weihnachtsmann-Schulen“.'},
+    {name:'Drei Tage im Jahr', icon:'🗓️', alt:'Weihnachtsmänner in roten Outfits sitzen in einer Reihe auf Stühlen bei einem Seminar.', text:'Das Seminar findet jeden Herbst einmal statt. Das Schulgeld für 2027 beträgt 660 US-Dollar für neue Schüler und 630 US-Dollar für Ehemalige.'},
+    {name:'Was man lernt', icon:'🎭', alt:'Mehrere Weihnachtsmänner in roten Hemden mit weißen Bärten singen zusammen in einem Holzsaal.', text:'Schauspiel und Improvisation, damit man spontan auf die Fragen der Kinder eingehen kann. Viele Schulen bieten außerdem Gebärdensprache (ASL) an, um mit gehörlosen Kindern zu sprechen.'},
+    {name:'Wie viel ein Weihnachtsmann verdienen kann', icon:'💰', alt:'Ein lächelnder Weihnachtsmann mit Sonnenbrille hält einen Fächer aus Dollarscheinen.', text:'Susen Mesco, die eine eigene Weihnachtsmann-Schule in Denver leitet, sagt, ein arbeitender Weihnachtsmann könne bis zu 70.000 US-Dollar pro Saison verdienen. Maßgeschneiderte Kostüme kosten bis zu 8.500 US-Dollar.'}
+  ]},
   17: {title:'Die Weihnachtsfilm-Top 10', text:'Kennst du die zehn erfolgreichsten Weihnachtsfilme nach weltweiten Kinoeinnahmen? Rate auf Deutsch oder Englisch.'},
   1: {title:'Ein kleiner Glückskeks für dich',text:'Ein kleiner Keks, eine große Überraschung: Was hält er für dich bereit?'},
   2: {title:'Die große Debatte', rounds:[

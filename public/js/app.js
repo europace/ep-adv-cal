@@ -1,6 +1,6 @@
 import { snacks, shuffledDoorIndexes } from './snack-tour.js?v=14';
 import { prepareSnackSound, playSnackTransition } from './snack-sound.js?v=8';
-import { days, germanDays, placeholder } from './days.js?v=20';
+import { days, germanDays, placeholder } from './days.js?v=32';
 import { renderGiftDeck } from './gift-deck.js?v=5';
 import { renderChristmasTree } from './christmas-tree.js?v=14';
 import { copy } from './strings.js';
@@ -88,7 +88,23 @@ if(d.type==='record'){
  player.innerHTML=`<div class="record-disc"><svg viewBox="0 0 300 300" aria-hidden="true"><defs><clipPath id="record-picture"><circle cx="150" cy="150" r="94"/></clipPath></defs><circle cx="150" cy="150" r="149" fill="#171b20"/><g fill="none" stroke="#667078" opacity=".35"><circle cx="150" cy="150" r="139"/><circle cx="150" cy="150" r="129"/><circle cx="150" cy="150" r="119"/><circle cx="150" cy="150" r="109"/><circle cx="150" cy="150" r="99"/></g><g clip-path="url(#record-picture)"><path fill="#28465c" d="M50 50h200v200H50z"/><circle cx="199" cy="93" r="22" fill="#f8e7b0"/><path fill="#edf5ef" d="M50 189 Q100 155 150 188 T250 173v77H50z"/><path fill="#315f4c" d="M70 189l22-59 22 59zm106 4 27-75 27 75zm-63 5 31-88 31 88z"/><path fill="#c0544b" d="M125 180h47v35h-47z"/><path fill="#f8f0dd" d="m119 181 29-27 30 27z"/><path fill="#f6d987" d="M141 192h10v14h-10z"/><g fill="#fff"><circle cx="105" cy="99" r="2"/><circle cx="160" cy="72" r="2"/><circle cx="75" cy="133" r="2"/><circle cx="231" cy="141" r="2"/><circle cx="181" cy="145" r="2"/></g></g><circle cx="150" cy="150" r="5" fill="#e7d4a9"/></svg></div><div class="record-arm"><span></span></div><div class="record-knob"></div>`;
  const video=document.createElement('iframe');video.className='record-video';video.title=language==='de'?'Weihnachtsmusik auf YouTube':'Christmas music on YouTube';video.allow='autoplay; encrypted-media; picture-in-picture';video.allowFullscreen=true;content.append(player,video);setTimeout(()=>{if(!video.isConnected||!dialog.open)return;video.src='https://www.youtube.com/embed/d1pPreWEgjE?autoplay=1&mute=1&playsinline=1&enablejsapi=1';loadYouTubeApi().then(YT=>{if(video.isConnected&&dialog.open)new YT.Player(video,{events:{onReady:event=>{event.target.setVolume(40);event.target.unMute();event.target.playVideo()}}})}).catch(()=>{})},1000);
 }
-if(d.type==='gallery'){let index=0;const area=document.createElement('div');area.setAttribute('aria-live','polite');content.append(area);function renderPet(){area.replaceChildren();const e=d.entries[index];const card=document.createElement('div');card.className='card pet-card';const image=document.createElement('div');image.className='card-image';if(e.image){const img=document.createElement('img');img.src=e.image;img.alt=e.alt||e.name;image.append(img)}else image.textContent=e.icon||'✦';const name=document.createElement('strong');name.textContent=e.name;const caption=document.createElement('p');caption.textContent=e.text;card.append(image,name,caption);const nav=document.createElement('div');nav.className='pet-nav';const previous=document.createElement('button');previous.type='button';previous.textContent=t.previous;previous.disabled=index===0;previous.onclick=()=>{index--;renderPet()};const count=document.createElement('span');count.className='pet-count';count.textContent=`${index+1} / ${d.entries.length}`;const next=document.createElement('button');next.type='button';next.textContent=t.next;next.disabled=index===d.entries.length-1;next.onclick=()=>{index++;renderPet()};nav.append(previous,count,next);area.append(card,nav)}if(d.entries.length)renderPet()}
+if(d.type==='facts'){
+  let index=0;
+  const slide=document.createElement('section');slide.className='fact-slide';slide.setAttribute('aria-live','polite');content.append(slide);
+  const show=()=>{
+    const fact=d.entries[index];
+    const photo=document.createElement('img');photo.className='fact-photo';photo.src=fact.image;photo.alt=fact.alt;
+    const heading=document.createElement('h3');heading.textContent=`${fact.icon} ${fact.name}`;
+    const text=document.createElement('p');text.textContent=fact.text;
+    const nav=document.createElement('div');nav.className='fact-nav';
+    const previous=document.createElement('button');previous.type='button';previous.textContent='←';previous.disabled=index===0;previous.onclick=()=>{index--;show()};
+    const count=document.createElement('span');count.className='fact-count';count.textContent=`${index+1} / ${d.entries.length}`;
+    const next=document.createElement('button');next.type='button';next.textContent='→';next.disabled=index===d.entries.length-1;next.onclick=()=>{index++;show()};
+    nav.append(previous,count,next);
+    slide.replaceChildren(photo,heading,text,nav);
+  };
+  show();
+}
 if(d.type==='poll'){
  let index=0, agreesCount=0, disagreesCount=0;const area=document.createElement('div');area.className='poll';content.append(area);
  function renderPoll(){
