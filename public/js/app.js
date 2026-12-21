@@ -31,7 +31,7 @@ function translatedDay(n){const original=days[n];if(!original)return null;if(lan
 const dialog=document.querySelector('#modal'), content=document.querySelector('#content'), grid=document.querySelector('#doors');
 function berlinDate(){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());return Object.fromEntries(parts.map(p=>[p.type,p.value]));}
 const decorations=['⭐','🔔','🎁','❄️','🧦','🎄','🍪','🦌','🎀','⛄','🍬','🧸','🌟','🛷','🧣','🧤','🕊️','🍊','🧁','🥨','🍫','🎺','🪵','🎅'];
-let allDoorsUnlocked=false;
+let allDoorsUnlocked=true;
 let snackMode=false;
 let snackSoundReady=Promise.resolve();
 let transitioning=false;
