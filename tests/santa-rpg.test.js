@@ -151,8 +151,8 @@ function runGame(language, script) {
 
 test('door 24 is the Santa game in both languages, with a short intro above it', () => {
   assert.equal(days[24].type, 'santa-rpg');
-  assert.equal(days[24].text, 'Santa’s family was turned into video game characters. Help him find his loved ones first. Then escape through the door.');
-  assert.ok(germanDays[24].title && germanDays[24].text);
+  assert.match(days[24].text, /Someone has turned Santa’s family into video game characters/);
+  assert.match(germanDays[24].text, /Jemand hat Santas Familie in Videospielfiguren verwandelt/);
 });
 
 test('German and English copy have the same keys and value types', () => {
@@ -584,6 +584,49 @@ test('the battle opens with the Grinch dropping in, and the storm snow shows whi
     game.frame(1);
     const later = game.drawn.slice(before).filter(([name, ...args]) => name === 'fillRect' && args[2] === 2 && args[3] === 2).length;
     assert.equal(later, 0, 'no storm snow after the line advances');
+  });
+});
+
+test('Santa answers the Grinch’s taunt before the battle in both languages', () => {
+  for (const language of ['en', 'de']) runGame(language, game => {
+    walkToBattle(game);
+    game.frame(40);
+    for (const line of [copy[language].wildGrinch, ...copy[language].grinchAppears, copy[language].grinchTaunt, ...copy[language].santaReply]) {
+      assert.equal(game.text(), line);
+      game.enter();
+    }
+    assert.equal(game.text(), copy[language].sendIn(language === 'de' ? 'Wichtel 1' : 'Elf 1'));
+  });
+});
+
+test('Jesper joins the team and can fight with his postal moves', () => {
+  runGame('en', game => {
+    game.settle();
+    game.walk(route(map.start, spot('jesper'), false));
+    game.settle();
+    assert.equal(game.text(), copy.en.joined('Jesper'));
+    game.walk(route(spot('jesper'), spot('mrs-claus'), false));
+    game.settle();
+    game.walk(route(spot('mrs-claus'), spot('rudolf'), false));
+    game.settle();
+    game.walk(route(spot('rudolf'), map.encounters[0], true));
+    game.settle();
+    clickMenu(game, copy.en.commands.fight);
+    for (const move of ['letter-toss', 'mailbag-swing', 'stamp-smack', 'express-delivery']) {
+      assert.ok(game.menuButtons().some(button => button.children[0]?.children[0]?.textContent === copy.en.moves[move]));
+    }
+    clickMenu(game, copy.en.moves['letter-toss']);
+    game.settle();
+    clickMenu(game, copy.en.commands.family);
+    const jesper = game.menuButtons().find(button => button.children[1]?.children[0]?.textContent === 'Jesper');
+    assert.equal(jesper.children[1].children[1].textContent, '30/60 HP');
+    clickMenu(game, copy.en.commands.back);
+    clickMenu(game, copy.en.commands.fight);
+    clickMenu(game, copy.en.moves['mailbag-swing']);
+    game.settle();
+    assert.equal(game.text(), copy.en.chooseNext);
+    assert.equal(game.menuButtons()[0].children[1].children[0].textContent, 'Jesper');
+    assert.equal(game.menuButtons()[0].disabled, true);
   });
 });
 

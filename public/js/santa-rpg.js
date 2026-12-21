@@ -1,5 +1,5 @@
-import { MAP_ROWS, TILE, DIRECTIONS, GATE, FAMILY, ITEMS, parseMap, tileAt, isOpen, followStep, createBattle, chooseAction, chooseMember, GRINCH_MAX_HP, MEMBER_KINDS } from './santa-rpg-logic.js?v=12';
-import { SPRITES, bake } from './santa-rpg-sprites.js?v=12';
+import { MAP_ROWS, TILE, DIRECTIONS, GATE, FAMILY, ITEMS, parseMap, tileAt, isOpen, followStep, createBattle, chooseAction, chooseMember, GRINCH_MAX_HP, MEMBER_KINDS } from './santa-rpg-logic.js?v=13';
+import { SPRITES, bake } from './santa-rpg-sprites.js?v=13';
 
 const VIEW_W = 240;
 const VIEW_H = 160;
@@ -13,23 +13,24 @@ const THROW_MS = 400;
 const BOOM_MS = 300;
 const EFFECT_MS = 400;
 const KEY_DIRECTIONS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
-// The four elves get their own hat and tunic colours. Each entry is a palette override for bake().
+// The elves get their own hat and tunic colours. Each entry is a palette override for bake().
 const ELF_COLOURS = [
   { h: '#2fa37a', H: '#1f7a5c', j: '#3b82f6', J: '#2563c9' },
   { h: '#e11d48', H: '#9f1239', j: '#f59e0b', J: '#b45309' },
   { h: '#7c3aed', H: '#5b21b6', j: '#10b981', J: '#047857' },
   { h: '#f97316', H: '#c2410c', j: '#ef4444', J: '#b91c1c' },
 ];
-const KIND_SPRITE = { elf: SPRITES.elf, rudolf: SPRITES.rudolf, 'mrs-claus': SPRITES.mrsClaus, snowman: SPRITES.husky };
+const KIND_SPRITE = { elf: SPRITES.elf, jesper: SPRITES.jesper, rudolf: SPRITES.rudolf, 'mrs-claus': SPRITES.mrsClaus, snowman: SPRITES.husky };
 
 export const copy = {
   de: {
     canvasLabel: 'Santa im verschneiten Labyrinth. Bewege Santa mit den Pfeiltasten.',
     controls: 'Bewegen: Pfeiltasten · Weiter: Pfeiltasten, Enter, Leertaste oder Klick',
-    intro: ['Ho ho … wo sind denn alle?', 'Meine Familie wurde in Videospielfiguren verwandelt! Ich muss sie zuerst finden.'],
+    intro: ['Ho ho … wo sind denn alle?', 'Jemand hat meine Familie in Videospielfiguren verwandelt! Ich muss sie zuerst finden.'],
     wildGrinch: 'Ein wilder Grinch erscheint!',
     grinchAppears: ['Plötzlich wirbelt der Schnee auf …', 'Der Grinch springt aus dem weißen Gras!'],
     grinchTaunt: 'Grinch: „Du kommst hier nicht raus, Weihnachtsmann!“',
+    santaReply: ['Santa: „Aha, du hast uns also in dieses Videospiel gesteckt!', 'Wir entkommen hier und sorgen dafür, dass die Kinder ihre Geschenke bekommen!“'],
     chooseNext: 'Wer kommt als Nächstes ins Gefecht?',
     chooseSwap: 'Wen schickst du in den Kampf?',
     grinchDefeated: 'Der Grinch ist besiegt!',
@@ -45,7 +46,7 @@ export const copy = {
     thanksText: 'Santa ist sicher nach Hause zurückgekehrt. Ob du Weihnachten feierst oder einfach eine ruhige, schöne Zeit hast: Wir wünschen dir von Herzen frohe Festtage und einen wunderbaren Start ins neue Jahr!',
     playAgain: 'Noch einmal spielen',
     againHint: 'Santa steht wieder am Anfang des Labyrinths.',
-    names: { elf: 'Wichtel', rudolf: 'Rudolf', 'mrs-claus': 'Frau Claus', snowman: 'Snowy', grinch: 'Grinch' },
+    names: { elf: 'Wichtel', jesper: 'Jesper', rudolf: 'Rudolf', 'mrs-claus': 'Frau Claus', snowman: 'Snowy', grinch: 'Grinch' },
     attacks: { elf: 'Glitzerstaub', rudolf: 'Rotnasen-Blitz', 'mrs-claus': 'Keksschlag', grinch: 'Geschenkeklau' },
     uses: (name, attack) => `${name} setzt ${attack} ein!`,
     grinchUses: (attack, name) => `Der Grinch setzt ${attack} gegen ${name} ein!`,
@@ -60,6 +61,7 @@ export const copy = {
     commandPrompt: 'Was soll Santa tun?',
     moves: {
       tinsel: 'Glitzerstaub', snowball: 'Schneeball-Schlag', jingle: 'Glöckchen-Gebrumm', wink: 'Zwinker-Zauber',
+      'letter-toss': 'Briefwurf', 'mailbag-swing': 'Posttaschen-Schwung', 'stamp-smack': 'Briefmarken-Klatscher', 'express-delivery': 'Expresszustellung',
       'nose-flash': 'Rotnasen-Blitz', 'hoof-stomp': 'Hufstampfer', 'antler-bonk': 'Geweih-Bonk', 'bell-ring': 'Schellen-Donner',
       'cookie-smack': 'Keksschlag', 'knit-whack': 'Strickhieb', 'pie-toss': 'Pastetenwurf', fruitcake: 'Früchtekuchen-Fall',
       'snowman-carrot': 'Karotten-Stich', 'snowman-snowball': 'Schneeball', 'snowman-hat-spin': 'Hut-Wirbel', 'snowman-frosty-breath': 'Eisiger Hauch',
@@ -79,10 +81,11 @@ export const copy = {
   en: {
     canvasLabel: 'Santa in a snowy maze. Move Santa with the arrow keys.',
     controls: 'Move: arrow keys · Continue: arrow keys, Enter, Space or click',
-    intro: ['Ho ho… where is everyone?', 'My family was turned into video game characters! I have to find them first.'],
+    intro: ['Ho ho… where is everyone?', 'Someone turned my family into video game characters! I have to find them first.'],
     wildGrinch: 'A wild Grinch has appeared!',
     grinchAppears: ['Snow suddenly swirls up…', 'The Grinch jumps out of the white grass!'],
     grinchTaunt: 'Grinch: “You’re not getting out of here, Santa!”',
+    santaReply: ['Santa: “Aha, so you’re the one who put us in this video game!', 'We’ll escape and make sure the kids get their presents!”'],
     chooseNext: 'Who steps in next?',
     chooseSwap: 'Who do you send into the fight?',
     grinchDefeated: 'The Grinch is defeated!',
@@ -98,7 +101,7 @@ export const copy = {
     thanksText: 'Santa made it safely home. Whether you celebrate Christmas or simply enjoy a calm, cozy time, we wish you warm and happy holidays and a wonderful start to the new year!',
     playAgain: 'Play again',
     againHint: 'Santa is back at the start of the labyrinth.',
-    names: { elf: 'Elf', rudolf: 'Rudolf', 'mrs-claus': 'Mrs Claus', snowman: 'Snowy', grinch: 'Grinch' },
+    names: { elf: 'Elf', jesper: 'Jesper', rudolf: 'Rudolf', 'mrs-claus': 'Mrs Claus', snowman: 'Snowy', grinch: 'Grinch' },
     attacks: { elf: 'Tinsel Dust', rudolf: 'Red Nose Flash', 'mrs-claus': 'Cookie Smack', grinch: 'Gift Snatch' },
     uses: (name, attack) => `${name} uses ${attack}!`,
     grinchUses: (attack, name) => `The Grinch uses ${attack} on ${name}!`,
@@ -113,6 +116,7 @@ export const copy = {
     commandPrompt: 'What will Santa do?',
     moves: {
       tinsel: 'Tinsel Dust', snowball: 'Snowball Smack', jingle: 'Jingle Spin', wink: 'Wink Wizardry',
+      'letter-toss': 'Letter Toss', 'mailbag-swing': 'Mailbag Swing', 'stamp-smack': 'Stamp Smack', 'express-delivery': 'Express Delivery',
       'nose-flash': 'Red Nose Flash', 'hoof-stomp': 'Hoof Stomp', 'antler-bonk': 'Antler Bonk', 'bell-ring': 'Sleigh Bell Boom',
       'cookie-smack': 'Cookie Smack', 'knit-whack': 'Knit Whack', 'pie-toss': 'Pie Toss', fruitcake: 'Fruitcake Drop',
       'snowman-carrot': 'Carrot Poke', 'snowman-snowball': 'Snowball Toss', 'snowman-hat-spin': 'Hat Spin', 'snowman-frosty-breath': 'Frosty Breath',
@@ -474,7 +478,7 @@ export function renderSantaRpg(content, language = 'de') {
     state.mode = 'battle';
     state.battle = { ...battle, phase: 'swap' };
     state.view = { grinchHp: GRINCH_MAX_HP, team: battle.team.map(member => member.hp), active: null, enterStart: state.lastNow };
-    say([t.wildGrinch, ...t.grinchAppears, t.grinchTaunt], () => {
+    say([t.wildGrinch, ...t.grinchAppears, t.grinchTaunt, ...t.santaReply], () => {
       const { battle: next, events } = chooseMember(state.battle, 0);
       state.battle = next;
       playEvents(events, showMenu);

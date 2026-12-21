@@ -30,6 +30,8 @@ export const PALETTE = {
   j: '#3b82f6', // elf tunic (variant colour)
   J: '#2563c9', // elf tunic shade (variant colour)
   O: '#ff8a1f', // husky nose / shading
+  q: '#344f85', // Jesper's postal uniform
+  Q: '#1d315b', // uniform shadow
 };
 
 export const SPRITES = {
@@ -327,6 +329,25 @@ export const SPRITES = {
     '..oGGGGGGGGGGo..',
     '..oGGGo..oGGGo..',
     '..obbbbo..obbbbo',
+  ],
+  // Jesper's blue postman's cap and coat, orange hair, and brown mailbag.
+  jesper: [
+    '....oooooooo....',
+    '...oqqqqqqqqo...',
+    '..oqqqqqqqqqqo..',
+    '..oQQQQQQQQQQo..',
+    '.ooooobbbboooo..',
+    '...oOOkkkkOOo...',
+    '...oOkbkkbOko...',
+    '...oOkkkkkkko...',
+    '....okkkKkko....',
+    '....oQQqqQQo....',
+    '...oqNqqqqqqo...',
+    '..oqNqQqqQqqqo..',
+    '..oqNqqyyqqqqo..',
+    '..oNNNqqqqqqqo..',
+    '...oQQQQQQQQo...',
+    '...obbb..bbbo...',
   ],
 };
 

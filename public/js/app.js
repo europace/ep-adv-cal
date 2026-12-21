@@ -1,7 +1,7 @@
 import { renderWishGlobe } from './wish-globe.js?v=8';
 import { snacks, shuffledDoorIndexes } from './snack-tour.js?v=14';
 import { prepareSnackSound, playSnackTransition } from './snack-sound.js?v=8';
-import { days, germanDays, placeholder } from './days.js?v=34';
+import { days, germanDays, placeholder } from './days.js?v=35';
 import { renderChristmasPickle } from './christmas-pickle.js?v=4';
 import { renderGiftDeck } from './gift-deck.js?v=5';
 import { renderChristmasTree } from './christmas-tree.js?v=14';
@@ -15,8 +15,8 @@ import { renderGingerbread } from './gingerbread.js?v=2';
 import { renderSantaJourney } from './santa-journey.js?v=6';
 import { renderChristmasPlaces } from './christmas-places.js?v=7';
 import { renderSantaShopping } from './santa-shopping.js?v=6';
-import { renderSantaFamily } from './santa-family.js?v=3';
-import { renderSantaRpg } from './santa-rpg.js?v=14';
+import { renderSantaFamily } from './santa-family.js?v=4';
+import { renderSantaRpg } from './santa-rpg.js?v=15';
 
 let language='de';
 let youtubeApi;

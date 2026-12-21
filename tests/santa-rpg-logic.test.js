@@ -97,7 +97,7 @@ test('the field gate blocks the field entrance until Mrs Claus is with Santa', (
 
 test('the family hides in six distinct dead ends deep in the labyrinth, and the ball in a seventh', () => {
   assert.equal(FAMILY.length, 6);
-  assert.deepEqual(FAMILY.map(member => member.id).sort(), ['elf-1', 'elf-2', 'elf-3', 'mrs-claus', 'rudolf', 'snowman']);
+  assert.deepEqual(FAMILY.map(member => member.id).sort(), ['elf-1', 'elf-2', 'jesper', 'mrs-claus', 'rudolf', 'snowman']);
   assert.deepEqual(ITEMS.map(item => item.id), ['christmas-ball']);
   const spots = [...FAMILY, ...ITEMS].map(({ x, y }) => key(x, y));
   assert.equal(new Set(spots).size, spots.length, 'no two hidden things share a tile');
@@ -233,11 +233,27 @@ test('Rudolf takes two Grinch hits to faint, so he gets only two attacks in alte
   assert.equal(battle.phase, 'swap');
 });
 
+test('each Jesper move deals a quarter of the Grinch’s HP, and Jesper faints after two hits', () => {
+  const index = idOf('jesper');
+  for (let move = 0; move < MEMBER_KINDS.jesper.moves.length; move++) {
+    let { battle, events } = chooseAction(createBattle(TEAM), { type: 'fight', index, move });
+    assert.equal(events[0].damage, GRINCH_MAX_HP / 4);
+    assert.equal(battle.grinchHp, GRINCH_MAX_HP * 3 / 4);
+    assert.equal(battle.team[index].hp, MEMBER_KINDS.jesper.maxHp / 2);
+    ({ battle, events } = chooseAction(battle, { type: 'fight', index, move }));
+    assert.equal(battle.grinchHp, GRINCH_MAX_HP / 2);
+    assert.equal(battle.team[index].hp, 0);
+    assert.equal(battle.phase, 'swap');
+    assert.equal(events.at(-1).type, 'fainted');
+  }
+  assert.equal(MEMBER_KINDS.jesper.moves.length, 4);
+});
+
 test('a battle only contains the members Santa has found', () => {
-  const team = [{ id: 'mrs-claus', kind: 'mrs-claus', number: 0 }, { id: 'elf-3', kind: 'elf', number: 3 }];
+  const team = [{ id: 'mrs-claus', kind: 'mrs-claus', number: 0 }, { id: 'jesper', kind: 'jesper', number: 0 }];
   const battle = createBattle(team);
   assert.equal(battle.team.length, 2);
-  assert.equal(chooseMember(battle, 1).events[0].number, 3);
+  assert.equal(chooseMember(battle, 1).events[0].kind, 'jesper');
   assert.equal(chooseMember(battle, 0).battle.phase, 'won');
 });
 
