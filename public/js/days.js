@@ -47,7 +47,7 @@ export const days = {
   3: {type:'hunt', icon:'🔍', title:'Where is our logo?', text:'Our logo is hiding in this winter village. Find all ten and click each one to circle it. Scroll to explore the whole scene.'},
   22: {type:'santa-family', icon:'🎅', title:'Meet Santa’s family', text:'Meet the family and friends who make the North Pole a little more magical.'},
   23: {type:'santa-shopping', icon:'🛒', title:'Santa’s last-minute shopping', text:'Santa’s AI gift factory broke after a little too much careless vibe coding. Its presents are full of bugs, and one million children still need a suitable gift! Spend Santa’s €50 million budget wisely and make as many children as happy as you can. The elves will calculate your score.'},
-  24: {type:'santa-rpg', icon:'🎅', title:'Santa’s escape', text:'Santa’s family was turned into video game characters. Help him find his loved ones first. Then escape through the door.'}
+  24: {type:'santa-rpg', icon:'🎅', title:'Santa’s escape', text:'Someone has turned Santa’s family into video game characters. Help him find his loved ones first. Then escape through the door.'}
 };
 // Keep the English days above and add their German translations here.
 export const germanDays = {
@@ -98,6 +98,6 @@ export const germanDays = {
   3: {title:'Wo ist unser Logo?',text:'Unser Logo hat sich im Winterdorf versteckt. Finde alle zehn und klicke sie an, um sie einzukreisen. Scrolle, um das ganze Bild zu erkunden.'},
   22: {title:'Lerne Santas Familie kennen', text:'Lerne die Familie und Freunde kennen, die den Nordpol ein bisschen magischer machen.'},
   23: {title:'Santas Last-Minute-Einkauf', text:'Santas KI-Geschenkfabrik ist nach etwas zu viel unvorsichtigem Vibe Coding kaputt. Die Geschenke stecken voller Fehler und eine Million Kinder brauchen noch ein passendes Geschenk! Gib Santas Budget von 50 Millionen Euro klug aus und mache möglichst viele Kinder glücklich. Die Wichtel berechnen deine Punktzahl.'},
-  24: {title:'Santas Flucht', text:'Santas Familie wurde in Videospielfiguren verwandelt. Hilf ihm, zuerst seine Liebsten zu finden. Dann entkomme durch die Tür.'}
+  24: {title:'Santas Flucht', text:'Jemand hat Santas Familie in Videospielfiguren verwandelt. Hilf ihm, zuerst seine Liebsten zu finden. Dann entkomme durch die Tür.'}
 };
 export const placeholder = {type:'story',icon:'🎁',title:'A little surprise awaits',text:'This is a placeholder for a future story, recipe, gallery or game. Add your own content to the days list in js/days.js.'};

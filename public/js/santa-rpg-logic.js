@@ -46,7 +46,7 @@ export const FAMILY = [
   { id: 'rudolf', kind: 'rudolf', number: 0, x: 1, y: 17 },
   { id: 'elf-1', kind: 'elf', number: 1, x: 1, y: 9 },
   { id: 'elf-2', kind: 'elf', number: 2, x: 19, y: 11 },
-  { id: 'elf-3', kind: 'elf', number: 3, x: 15, y: 3 },
+  { id: 'jesper', kind: 'jesper', number: 0, x: 15, y: 3 },
   { id: 'snowman', kind: 'snowman', number: 0, x: 11, y: 13 },
 ];
 
@@ -64,6 +64,7 @@ export const TEAM = FAMILY.map(({ id, kind, number }) => ({ id, kind, number }))
 const moves = (power, ids) => ids.map(id => ({ id, power }));
 export const MEMBER_KINDS = {
   elf: { maxHp: 20, fromGrinch: 40, moves: moves(0, ['tinsel', 'snowball', 'jingle', 'wink']) },
+  jesper: { maxHp: 60, fromGrinch: 30, moves: moves(25, ['letter-toss', 'mailbag-swing', 'stamp-smack', 'express-delivery']) },
   rudolf: { maxHp: 60, fromGrinch: 30, moves: moves(34, ['nose-flash', 'hoof-stomp', 'antler-bonk', 'bell-ring']) },
   'mrs-claus': { maxHp: 60, fromGrinch: 0, moves: moves(100, ['cookie-smack', 'knit-whack', 'pie-toss', 'fruitcake']) },
   snowman: { maxHp: 40, fromGrinch: 30, moves: moves(25, ['snowman-carrot', 'snowman-snowball', 'snowman-hat-spin', 'snowman-frosty-breath']) },
